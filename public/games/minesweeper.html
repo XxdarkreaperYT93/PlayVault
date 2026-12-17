@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minesweeper Grid</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #0f172a; color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; user-select: none;
+    }
+    .hud {
+      width: min(440px, 92vw);
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; font-size: 14px; font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-stats { display: flex; gap: 16px; color: #cbd5e1; }
+    .hud-stats strong { color: #f59e0b; }
+    .hud-actions { display: flex; gap: 8px; }
+    button {
+      background: #1e293b; color: #f8fafc; border: 1px solid rgba(148,163,184,0.22);
+      padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    button:hover { background: #334155; }
+    button.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    button.primary { background: #f59e0b; color: #0f172a; border-color: #f59e0b; padding: 10px 22px; font-size: 14px; }
+    .board-wrap {
+      position: relative; width: min(440px, 92vw); aspect-ratio: 1 / 1;
+      background: #1e293b; padding: 10px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.2);
+    }
+    .grid {
+      width: 100%; height: 100%;
+      display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr);
+      gap: 4px;
+    }
+    .tile {
+      border-radius: 5px; border: 1px solid rgba(148,163,184,0.18);
+      background: #334155; color: #f8fafc;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px; cursor: pointer;
+      transition: background 0.1s ease;
+    }
+    .tile:hover { background: #475569; }
+    .tile.revealed { background: #0f172a; border-color: rgba(148,163,184,0.1); cursor: default; }
+    .tile.flagged { color: #ef4444; }
+    .tile.mine { background: #7f1d1d; color: #fecaca; }
+    .overlay {
+      position: absolute; inset: 0; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; gap: 12px;
+    }
+    .overlay.hidden { display: none; }
+    .overlay p { font-size: 14px; color: #94a3b8; max-width: 280px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="hud-stats">
+      <span>Mines: <strong id="minesLeft">10</strong></span>
+      <span>Time: <strong id="timer">0</strong>s</span>
+    </div>
+    <div class="hud-actions">
+      <button id="flagModeBtn" type="button">Flag Mode</button>
+      <button id="resetBtn" type="button">New Board</button>
+    </div>
+  </div>
+  <div class="board-wrap">
+    <div class="grid" id="grid"></div>
+    <div class="overlay hidden" id="overlay">
+      <h2 id="title">Board Cleared</h2>
+      <p id="desc"></p>
+      <button class="primary" id="againBtn" type="button">Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    const SIZE = 9, MINES = 10;
+    const NUM_COLORS = { 1: '#38bdf8', 2: '#10b981', 3: '#f59e0b', 4: '#a855f7', 5: '#ef4444', 6: '#14b8a6', 7: '#e2e8f0', 8: '#94a3b8' };
+    const gridEl = document.getElementById('grid');
+    const minesEl = document.getElementById('minesLeft');
+    const timerEl = document.getElementById('timer');
+    const flagBtn = document.getElementById('flagModeBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const overlay = document.getElementById('overlay');
+    const titleEl = document.getElementById('title');
+    const descEl = document.getElementById('desc');
+    const againBtn = document.getElementById('againBtn');
+
+    let board, placed, seconds, interval, flagMode = false, ended = false;
+
+    function init() {
+      board = Array.from({ length: SIZE }, () => Array.from({ length: SIZE }, () => ({ mine: false, rev: false, flag: false, count: 0 })));
+      placed = false; seconds = 0; ended = false;
+      clearInterval(interval);
+      timerEl.textContent = '0';
+      minesEl.textContent = String(MINES);
+      overlay.classList.add('hidden');
+      render();
+    }
+
+    function placeMines(safeR, safeC) {
+      let n = 0;
+      while (n < MINES) {
+        const r = Math.floor(Math.random() * SIZE), c = Math.floor(Math.random() * SIZE);
+        if ((Math.abs(r - safeR) <= 1 && Math.abs(c - safeC) <= 1) || board[r][c].mine) continue;
+        board[r][c].mine = true; n++;
+      }
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          let cnt = 0;
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && board[nr][nc].mine) cnt++;
+          }
+          board[r][c].count = cnt;
+        }
+      }
+      placed = true;
+      interval = setInterval(() => { seconds++; timerEl.textContent = String(seconds); }, 1000);
+    }
+
+    function reveal(r, c) {
+      if (ended) return;
+      const cell = board[r][c];
+      if (cell.rev || cell.flag) return;
+      if (!placed) placeMines(r, c);
+      cell.rev = true;
+      if (cell.mine) {
+        ended = true; clearInterval(interval);
+        board.forEach(row => row.forEach(x => { if (x.mine) x.rev = true; }));
+        render();
+        titleEl.textContent = 'Mine Triggered';
+        descEl.textContent = `Survived ${seconds} seconds. Try another grid.`;
+        overlay.classList.remove('hidden');
+        return;
+      }
+      if (cell.count === 0) {
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && !board[nr][nc].rev) reveal(nr, nc);
+        }
+      }
+      checkWin();
+      render();
+    }
+
+    function toggleFlag(r, c) {
+      if (ended || board[r][c].rev) return;
+      board[r][c].flag = !board[r][c].flag;
+      const flags = board.flat().filter(x => x.flag).length;
+      minesEl.textContent = String(Math.max(0, MINES - flags));
+      render();
+    }
+
+    function checkWin() {
+      const safeLeft = board.flat().some(x => !x.mine && !x.rev);
+      if (!safeLeft) {
+        ended = true; clearInterval(interval);
+        titleEl.textContent = 'Grid Cleared!';
+        descEl.textContent = `Completed in ${seconds} seconds.`;
+        overlay.classList.remove('hidden');
+      }
+    }
+
+    function render() {
+      gridEl.innerHTML = '';
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          const cell = board[r][c];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tile' + (cell.rev ? ' revealed' : '') + (cell.flag ? ' flagged' : '') + (cell.rev && cell.mine ? ' mine' : '');
+          if (cell.rev) {
+            if (cell.mine) btn.textContent = '✕';
+            else if (cell.count > 0) { btn.textContent = String(cell.count); btn.style.color = NUM_COLORS[cell.count]; }
+          } else if (cell.flag) {
+            btn.textContent = '⚑';
+          }
+          btn.addEventListener('click', () => flagMode ? toggleFlag(r, c) : reveal(r, c));
+          btn.addEventListener('contextmenu', (e) => { e.preventDefault(); toggleFlag(r, c); });
+          gridEl.appendChild(btn);
+        }
+      }
+    }
+
+    flagBtn.addEventListener('click', () => { flagMode = !flagMode; flagBtn.classList.toggle('active', flagMode); });
+    resetBtn.addEventListener('click', init);
+    againBtn.addEventListener('click', init);
+    init();
+  </script>
+</body>
+</html>

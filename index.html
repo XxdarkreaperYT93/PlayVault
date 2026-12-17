@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlayVault Arcade — Unblocked Browser Games</title>
+    <meta name="description" content="An unblocked browser games portal storing playable games as iframes in a JSON catalog." />
+    <meta property="og:title" content="PlayVault Arcade — Unblocked Browser Games" />
+    <meta property="og:description" content="An unblocked browser games portal storing playable games as iframes in a JSON catalog." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" id="brandHome">PlayVault</a>
+
+        <nav class="main-nav" aria-label="Game categories">
+          <a href="#library" class="nav-link" data-nav-category="All">All Games</a>
+          <a href="#library" class="nav-link" data-nav-category="Arcade">Arcade</a>
+          <a href="#library" class="nav-link" data-nav-category="Puzzle">Puzzle</a>
+          <a href="#library" class="nav-link" data-nav-category="Action">Action</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" class="btn btn-primary" id="openModalBtn">Add Game</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="site-main">
+      <section class="stage-section hidden" id="stageSection" aria-label="Active game viewport">
+        <div class="container">
+          <div class="stage-shell">
+            <div class="stage-bar">
+              <div class="stage-meta">
+                <h1 class="stage-title" id="stageTitle">Game Title</h1>
+                <p class="stage-sub" id="stageMeta">Category · Controls</p>
+              </div>
+              <div class="stage-controls">
+                <button type="button" class="btn btn-secondary" id="stageFavBtn">Favorite</button>
+                <button type="button" class="btn btn-secondary" id="stageReloadBtn">Reload</button>
+                <button type="button" class="btn btn-secondary" id="stageFullscreenBtn">Fullscreen</button>
+                <button type="button" class="btn btn-ghost" id="stageCloseBtn">Close</button>
+              </div>
+            </div>
+            <div class="iframe-frame" id="iframeContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-section" id="heroSection">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Instant Browser Arcade · 8 Built-In Titles</p>
+            <h1 class="hero-heading">Unblocked games ready to play in one click</h1>
+            <p class="hero-description">
+              Every title in the collection loads cleanly inside a sandboxed iframe powered by our portable JSON catalog. Pick a classic below or add your own embed link.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="playFeaturedBtn">Play Snake Classic</button>
+              <a href="#library" class="btn btn-secondary btn-lg">Browse Catalog</a>
+            </div>
+          </div>
+
+          <button type="button" class="hero-media" id="heroMediaBtn" aria-label="Launch Snake Classic">
+            <img
+              src="/src/assets/images/cover_snake_1797467871439.jpg"
+              alt="Snake Classic arcade illustration"
+              referrerpolicy="no-referrer"
+            />
+            <div class="hero-scrim">
+              <span class="hero-media-meta">Featured · Arcade · Arrow Keys or WASD</span>
+              <strong class="hero-media-title">Snake Classic</strong>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="library-section" id="library">
+        <div class="container">
+          <div class="library-toolbar">
+            <div class="toolbar-heading">
+              <h2>Game Catalog</h2>
+              <span class="catalog-count" id="catalogCount">8 games</span>
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="segmented-tabs" role="tablist" aria-label="Filter games by category" id="categoryTabs">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="All">All</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Arcade">Arcade</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Puzzle">Puzzle</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Action">Action</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Favorites">Favorites</button>
+              </div>
+
+              <div class="search-field">
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search games or controls..."
+                  aria-label="Search games"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="game-grid" id="gameGrid">
+            <p class="status-message">Loading catalog from games.json...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note">PlayVault Arcade · Portable JSON Iframe Catalog</p>
+        <div class="footer-links">
+          <button type="button" class="text-link" id="viewJsonBtn">Inspect games.json</button>
+          <button type="button" class="text-link" id="downloadJsonBtn">Download JSON</button>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2 id="modalTitle">Manage Game Catalog</h2>
+          <button type="button" class="btn btn-ghost" id="closeModalBtn" aria-label="Close dialog">Close</button>
+        </div>
+
+        <div class="modal-tabs">
+          <button type="button" class="tab-btn active" id="tabAddGame">Add Iframe Game</button>
+          <button type="button" class="tab-btn" id="tabViewJson">View games.json</button>
+        </div>
+
+        <form id="addGameForm" class="modal-form">
+          <div class="form-row">
+            <label for="gameTitleInput">Game Title</label>
+            <input type="text" id="gameTitleInput" required maxlength="48" placeholder="e.g. Retro Pinball" />
+          </div>
+
+          <div class="form-split">
+            <div class="form-row">
+              <label for="gameCategoryInput">Category</label>
+              <select id="gameCategoryInput">
+                <option value="Arcade">Arcade</option>
+                <option value="Puzzle">Puzzle</option>
+                <option value="Action">Action</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="gameControlsInput">Controls</label>
+              <input type="text" id="gameControlsInput" maxlength="48" placeholder="e.g. Arrow Keys or Mouse" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="gameIframeInput">Iframe HTML or Embed URL</label>
+            <textarea
+              id="gameIframeInput"
+              rows="3"
+              required
+              placeholder='<iframe src="/games/snake.html" title="My Game" allowfullscreen></iframe>'
+            ></textarea>
+            <span class="field-hint">Paste an &lt;iframe&gt; snippet or a direct URL starting with / or https://.</span>
+          </div>
+
+          <div class="form-row">
+            <label for="gameDescInput">Short Description</label>
+            <input type="text" id="gameDescInput" maxlength="120" placeholder="One-line summary of the game." />
+          </div>
+
+          <p class="form-error hidden" id="formError"></p>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save to Catalog</button>
+          </div>
+        </form>
+
+        <div id="jsonViewerPane" class="json-pane hidden">
+          <p class="json-caption">Current catalog stored as iframe entries in JSON format:</p>
+          <pre class="json-code" id="jsonCodeOutput"></pre>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="copyJsonBtn">Copy JSON</button>
+            <button type="button" class="btn btn-primary" id="modalDownloadBtn">Download games.json</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

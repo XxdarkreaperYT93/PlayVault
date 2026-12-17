@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sky Hopper</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #0f172a; color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; user-select: none;
+    }
+    .hud {
+      width: min(460px, 92vw);
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 14px; font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .scores { display: flex; gap: 18px; color: #cbd5e1; }
+    .scores strong { color: #f59e0b; }
+    button.primary {
+      background: #f59e0b; color: #0f172a; border: none; border-radius: 6px;
+      padding: 10px 22px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .stage {
+      position: relative; width: min(460px, 92vw); aspect-ratio: 3 / 4; max-height: 82vh;
+      background: #090e1a; border-radius: 10px; border: 1px solid rgba(148,163,184,0.2); overflow: hidden;
+    }
+    canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+    .overlay {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.86);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; gap: 12px;
+    }
+    .overlay.hidden { display: none; }
+    .overlay p { font-size: 14px; color: #94a3b8; max-width: 280px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="scores">
+      <span>Gates: <strong id="score">0</strong></span>
+      <span>Best: <strong id="best">0</strong></span>
+    </div>
+    <span>Space / Click to Flap</span>
+  </div>
+  <div class="stage">
+    <canvas id="canvas" width="390" height="520"></canvas>
+    <div class="overlay" id="overlay">
+      <h2 id="title">Sky Hopper</h2>
+      <p id="desc">Press Space or click anywhere inside the viewport to boost upward through the pillar gaps.</p>
+      <button class="primary" id="startBtn" type="button">Take Off</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas'), ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score'), bestEl = document.getElementById('best');
+    const overlay = document.getElementById('overlay'), titleEl = document.getElementById('title'), descEl = document.getElementById('desc');
+    const startBtn = document.getElementById('startBtn');
+
+    let best = Number(localStorage.getItem('pv_hopper_best') || 0);
+    bestEl.textContent = best;
+    let bird, pipes, score, frame, state = 'TITLE_MENU', raf = null;
+
+    function startGame() {
+      bird = { x: 96, y: 240, vy: 0, r: 14 };
+      pipes = []; score = 0; frame = 0;
+      scoreEl.textContent = '0';
+      state = 'PLAYING'; overlay.classList.add('hidden');
+      cancelAnimationFrame(raf); loop();
+    }
+
+    function flap() {
+      if (state === 'PLAYING') bird.vy = -6.6;
+    }
+
+    function gameOver() {
+      state = 'GAME_OVER';
+      if (score > best) { best = score; localStorage.setItem('pv_hopper_best', String(best)); bestEl.textContent = best; }
+      titleEl.textContent = 'Flight Ended';
+      descEl.textContent = `Cleared ${score} gates. Best: ${best}.`;
+      startBtn.textContent = 'Play Again';
+      overlay.classList.remove('hidden');
+    }
+
+    function loop() {
+      if (state !== 'PLAYING') return;
+      frame++;
+      bird.vy += 0.34;
+      bird.y += bird.vy;
+
+      if (frame % 95 === 0) {
+        const gap = 136;
+        const top = 60 + Math.random() * (520 - gap - 120);
+        pipes.push({ x: 400, w: 54, top, gap, passed: false });
+      }
+
+      for (let i = pipes.length - 1; i >= 0; i--) {
+        const p = pipes[i];
+        p.x -= 2.7;
+        if (!p.passed && p.x + p.w < bird.x) {
+          p.passed = true; score++; scoreEl.textContent = String(score);
+        }
+        if (bird.x + bird.r > p.x && bird.x - bird.r < p.x + p.w) {
+          if (bird.y - bird.r < p.top || bird.y + bird.r > p.top + p.gap) { draw(); return gameOver(); }
+        }
+        if (p.x + p.w < -10) pipes.splice(i, 1);
+      }
+
+      if (bird.y - bird.r < 0 || bird.y + bird.r > 520) { draw(); return gameOver(); }
+      draw();
+      raf = requestAnimationFrame(loop);
+    }
+
+    function draw() {
+      ctx.fillStyle = '#090e1a'; ctx.fillRect(0, 0, 390, 520);
+      ctx.fillStyle = '#10b981';
+      pipes.forEach(p => {
+        ctx.fillRect(p.x, 0, p.w, p.top);
+        ctx.fillRect(p.x, p.top + p.gap, p.w, 520 - p.top - p.gap);
+      });
+      if (bird) {
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath(); ctx.arc(bird.x, bird.y, bird.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(bird.x + 5, bird.y - 3, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    canvas.addEventListener('pointerdown', flap);
+    window.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); flap(); }
+    });
+    startBtn.addEventListener('click', startGame);
+
+    bird = { x: 96, y: 240, r: 14 }; pipes = []; draw();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "PlayVault Arcade",
+  "description": "An unblocked browser games portal storing playable games as iframes in a JSON catalog.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

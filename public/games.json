@@ -1,0 +1,76 @@
+[
+  {
+    "id": "snake-classic",
+    "title": "Snake Classic",
+    "category": "Arcade",
+    "controls": "Arrow Keys or WASD",
+    "description": "Navigate the grid, collect golden apples to grow longer, and avoid colliding with walls or your own tail.",
+    "thumbnail": "/src/assets/images/cover_snake_1797467871439.jpg",
+    "iframe": "<iframe src=\"/games/snake.html\" title=\"Snake Classic\" allow=\"fullscreen\" allowfullscreen loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "tiles-2048",
+    "title": "2048 Tiles",
+    "category": "Puzzle",
+    "controls": "Arrow Keys or Swipe",
+    "description": "Slide numbered tiles across the 4x4 board and merge matching pairs to build up to the 2048 tile.",
+    "thumbnail": "/src/assets/images/cover_2048_1797467870507.jpg",
+    "iframe": "<iframe src=\"/games/2048.html\" title=\"2048 Tiles\" allow=\"fullscreen\" allowfullscreen loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "brick-breaker",
+    "title": "Brick Breaker",
+    "category": "Arcade",
+    "controls": "Mouse or Left / Right Arrows",
+    "description": "Deflect the energy sphere with your paddle to shatter multi-row brick formations across escalating stages.",
+    "thumbnail": "/src/assets/images/cover_breakout_1797467870051.jpg",
+    "iframe": "<iframe src=\"/games/breakout.html\" title=\"Brick Breaker\" allow=\"fullscreen\" allowfullscreen loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "tetromino-stack",
+    "title": "Tetromino Stack",
+    "category": "Puzzle",
+    "controls": "Arrows to Move / Rotate, Space to Drop",
+    "description": "Rotate and drop falling geometric blocks into complete horizontal lines to clear the matrix before it fills.",
+    "thumbnail": "/src/assets/images/cover_tetris_1797467870731.jpg",
+    "iframe": "<iframe src=\"/games/tetris.html\" title=\"Tetromino Stack\" allow=\"fullscreen\" allowfullscreen loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "minesweeper-grid",
+    "title": "Minesweeper Grid",
+    "category": "Puzzle",
+    "controls": "Left Click Reveal, Right Click Flag",
+    "description": "Deduce hidden mine locations using numeric adjacency clues and clear every safe tile on the board.",
+    "thumbnail": "/src/assets/images/cover_minesweeper_1797467870623.jpg",
+    "iframe": "<iframe src=\"/games/minesweeper.html\" title=\"Minesweeper Grid\" allow=\"fullscreen\" allowfullscreen loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "starfield-dodger",
+    "title": "Starfield Dodger",
+    "category": "Action",
+    "controls": "Arrow Keys / WASD, Space to Fire",
+    "description": "Pilot an interceptor through dense asteroid belts, collect shield cells, and blast incoming hazards.",
+    "thumbnail": "/src/assets/images/cover_space_dodger_1797467871071.jpg",
+    "iframe": "<iframe src=\"/games/space-dodger.html\" title=\"Starfield Dodger\" allow=\"fullscreen\" allowfullscreen loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "paddle-rally",
+    "title": "Paddle Rally",
+    "category": "Action",
+    "controls": "W / S or Mouse Vertical",
+    "description": "Outmaneuver a reactive court opponent in a fast-paced table rally with spin angles and rising ball speed.",
+    "thumbnail": "",
+    "accent": "emerald",
+    "iframe": "<iframe src=\"/games/pong.html\" title=\"Paddle Rally\" allow=\"fullscreen\" allowfullscreen loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "sky-hopper",
+    "title": "Sky Hopper",
+    "category": "Arcade",
+    "controls": "Space or Click to Flap",
+    "description": "Time each upward impulse carefully to thread your glider cleanly through narrow vertical column gaps.",
+    "thumbnail": "",
+    "accent": "amber",
+    "iframe": "<iframe src=\"/games/hopper.html\" title=\"Sky Hopper\" allow=\"fullscreen\" allowfullscreen loading=\"lazy\"></iframe>"
+  }
+]
