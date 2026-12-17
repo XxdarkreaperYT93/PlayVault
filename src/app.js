@@ -65,9 +65,9 @@ function saveFavorites() {
 function isSafeIframeSrc(src) {
   if (!src || typeof src !== 'string') return false;
   const trimmed = src.trim();
-  if (trimmed.startsWith('/')) return true;
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) return false;
   try {
-    const parsed = new URL(trimmed);
+    const parsed = new URL(trimmed, window.location.href);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
   } catch {
     return false;
@@ -90,7 +90,8 @@ function buildSafeIframeElement(iframeHtml, fallbackTitle) {
   frame.setAttribute('referrerpolicy', 'no-referrer');
   frame.setAttribute('loading', 'eager');
 
-  if (!src.startsWith('/')) {
+  const resolved = new URL(src, window.location.href);
+  if (resolved.origin !== window.location.origin) {
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-pointer-lock');
   }
   return frame;
