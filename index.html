@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PlayVault Arcade — Unblocked Browser Games</title>
-    <meta name="description" content="An unblocked browser games portal storing playable games as iframes in a JSON catalog." />
-    <meta property="og:title" content="PlayVault Arcade — Unblocked Browser Games" />
-    <meta property="og:description" content="An unblocked browser games portal storing playable games as iframes in a JSON catalog." />
+    <title>Graphing Calculator — Untitled Graph</title>
+    <meta name="description" content="Interactive graphing calculator with a side game catalog stored as iframes in JSON." />
+    <meta property="og:title" content="Graphing Calculator — Untitled Graph" />
+    <meta property="og:description" content="Interactive graphing calculator with a side game catalog stored as iframes in JSON." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,15 +18,16 @@
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="#top" class="brand" id="brandHome">PlayVault</a>
+    <header class="calc-header">
+      <div class="header-inner">
+        <a href="#top" class="brand" id="brandHome">Graphing Calculator</a>
 
-        <nav class="main-nav" aria-label="Game categories">
-          <a href="#library" class="nav-link" data-nav-category="All">All Games</a>
-          <a href="#library" class="nav-link" data-nav-category="Arcade">Arcade</a>
-          <a href="#library" class="nav-link" data-nav-category="Puzzle">Puzzle</a>
-          <a href="#library" class="nav-link" data-nav-category="Action">Action</a>
+        <nav class="main-nav" aria-label="Catalog categories">
+          <a href="#catalog" class="nav-link active" data-nav-category="All">All</a>
+          <a href="#catalog" class="nav-link" data-nav-category="Arcade">Arcade</a>
+          <a href="#catalog" class="nav-link" data-nav-category="Puzzle">Puzzle</a>
+          <a href="#catalog" class="nav-link" data-nav-category="Action">Action</a>
+          <a href="#catalog" class="nav-link" data-nav-category="Story">Story</a>
         </nav>
 
         <div class="header-action">
@@ -35,103 +36,97 @@
       </div>
     </header>
 
-    <main id="top" class="site-main">
-      <section class="stage-section hidden" id="stageSection" aria-label="Active game viewport">
-        <div class="container">
-          <div class="stage-shell">
-            <div class="stage-bar">
-              <div class="stage-meta">
-                <h1 class="stage-title" id="stageTitle">Game Title</h1>
-                <p class="stage-sub" id="stageMeta">Category · Controls</p>
-              </div>
-              <div class="stage-controls">
-                <button type="button" class="btn btn-secondary" id="stageFavBtn">Favorite</button>
-                <button type="button" class="btn btn-secondary" id="stageReloadBtn">Reload</button>
-                <button type="button" class="btn btn-secondary" id="stageFullscreenBtn">Fullscreen</button>
-                <button type="button" class="btn btn-ghost" id="stageCloseBtn">Close</button>
-              </div>
-            </div>
-            <div class="iframe-frame" id="iframeContainer"></div>
+    <main id="top" class="workspace">
+      <aside class="side-drawer" id="sideDrawer" aria-label="Game catalog side panel">
+        <div class="drawer-toolbar">
+          <div class="drawer-title-row">
+            <h1 class="drawer-heading">Game Catalog</h1>
+            <span class="catalog-count" id="catalogCount">0</span>
+          </div>
+
+          <div class="search-field">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Filter catalog..."
+              aria-label="Search games"
+            />
+          </div>
+
+          <div class="segmented-tabs" role="tablist" aria-label="Filter games by category" id="categoryTabs">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="All">All</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Arcade">Arcade</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Action">Action</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Story">Story</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Favorites">Saved</button>
           </div>
         </div>
-      </section>
 
-      <section class="hero-section" id="heroSection">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="hero-kicker">Instant Browser Arcade · JSON Iframe Catalog</p>
-            <h1 class="hero-heading">Unblocked games ready to play in one click</h1>
-            <p class="hero-description">
-              Every title in the collection loads cleanly inside a sandboxed iframe powered by our portable JSON catalog.
-            </p>
-            <div class="hero-actions">
-              <button type="button" class="btn btn-primary btn-lg" id="playFeaturedBtn">Play Featured Game</button>
-              <button type="button" class="btn btn-secondary btn-lg" id="heroJsonBtn">Inspect games.json</button>
-            </div>
-          </div>
-
-          <button type="button" class="hero-media" id="heroMediaBtn" aria-label="Launch featured game">
-            <div class="card-cover-fallback" id="heroFallback">
-              <svg viewBox="0 0 320 240" width="100%" height="100%" aria-hidden="true">
-                <rect x="44" y="42" width="232" height="148" rx="14" fill="#0f172a" stroke="rgba(148,163,184,0.28)" stroke-width="2" />
-                <rect x="64" y="62" width="192" height="96" rx="8" fill="#1e293b" />
-                <polygon points="148,92 148,128 178,110" fill="#f59e0b" />
-                <circle cx="90" cy="174" r="6" fill="#10b981" />
-                <rect x="202" y="170" width="36" height="8" rx="4" fill="rgba(148,163,184,0.35)" />
-              </svg>
-            </div>
-            <div class="hero-scrim">
-              <span class="hero-media-meta" id="heroMediaMeta">JSON Catalog</span>
-              <strong class="hero-media-title" id="heroMediaTitle">Featured Game</strong>
-            </div>
-          </button>
+        <div class="expression-list" id="gameList">
+          <p class="empty-state">Loading games.json...</p>
         </div>
-      </section>
 
-      <section class="library-section" id="library">
-        <div class="container">
-          <div class="library-toolbar">
-            <div class="toolbar-heading">
-              <h2>Game Catalog</h2>
-              <span class="catalog-count" id="catalogCount">0 games</span>
-            </div>
-
-            <div class="toolbar-controls">
-              <div class="segmented-tabs" role="tablist" aria-label="Filter games by category" id="categoryTabs">
-                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="All">All</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Arcade">Arcade</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Puzzle">Puzzle</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Action">Action</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Favorites">Favorites</button>
-              </div>
-
-              <div class="search-field">
-                <input
-                  type="search"
-                  id="searchInput"
-                  placeholder="Search games or controls..."
-                  aria-label="Search games"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div class="game-grid" id="gameGrid">
-            <p class="status-message">Loading catalog from games.json...</p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="footer-note">PlayVault Arcade · Portable JSON Iframe Catalog</p>
-        <div class="footer-links">
+        <div class="drawer-footer">
           <button type="button" class="text-link" id="viewJsonBtn">Inspect games.json</button>
           <button type="button" class="text-link" id="downloadJsonBtn">Download JSON</button>
         </div>
-      </div>
-    </footer>
+      </aside>
+
+      <button
+        type="button"
+        class="side-tab-toggle"
+        id="sideTabToggle"
+        aria-expanded="true"
+        aria-controls="sideDrawer"
+        title="Toggle game catalog side tab"
+      >
+        <span class="tab-arrow" id="sideTabArrow">«</span>
+        <span class="tab-label">Games</span>
+      </button>
+
+      <section class="graph-stage" aria-label="Graphing canvas and game viewport">
+        <div class="graph-view" id="graphView">
+          <canvas id="graphCanvas" aria-label="Interactive coordinate plane"></canvas>
+
+          <div class="graph-expressions-overlay" aria-label="Sample plotted equations">
+            <button type="button" class="eq-row active" data-eq="sine">
+              <span class="eq-swatch eq-blue" aria-hidden="true"></span>
+              <span class="eq-formula">y = 2 sin(x)</span>
+            </button>
+            <button type="button" class="eq-row active" data-eq="quad">
+              <span class="eq-swatch eq-red" aria-hidden="true"></span>
+              <span class="eq-formula">y = 0.25x² − 2</span>
+            </button>
+            <button type="button" class="eq-row" data-eq="cos">
+              <span class="eq-swatch eq-green" aria-hidden="true"></span>
+              <span class="eq-formula">y = cos(1.5x)</span>
+            </button>
+          </div>
+
+          <div class="graph-zoom-controls" aria-label="Graph zoom controls">
+            <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out" title="Zoom out">−</button>
+            <button type="button" class="zoom-btn" id="zoomResetBtn" aria-label="Reset graph view" title="Default viewport">⌂</button>
+          </div>
+        </div>
+
+        <div class="game-viewport hidden" id="stageSection">
+          <div class="stage-bar">
+            <div class="stage-meta">
+              <h2 class="stage-title" id="stageTitle">Game Title</h2>
+              <span class="stage-sub" id="stageMeta">Category · Controls</span>
+            </div>
+            <div class="stage-controls">
+              <button type="button" class="btn btn-secondary" id="stageFavBtn">Save</button>
+              <button type="button" class="btn btn-secondary" id="stageReloadBtn">Reload</button>
+              <button type="button" class="btn btn-secondary" id="stageFullscreenBtn">Fullscreen</button>
+              <button type="button" class="btn btn-primary" id="stageCloseBtn">Back to Graph</button>
+            </div>
+          </div>
+          <div class="iframe-frame" id="iframeContainer"></div>
+        </div>
+      </section>
+    </main>
 
     <div class="modal-backdrop hidden" id="requestModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
       <div class="modal-panel modal-panel-sm">
@@ -152,8 +147,7 @@
           <h2 id="modalTitle">Catalog JSON</h2>
           <button type="button" class="btn btn-ghost" id="closeModalBtn" aria-label="Close dialog">Close</button>
         </div>
-
-        <div id="jsonViewerPane" class="json-pane">
+        <div class="json-pane">
           <p class="json-caption">Current catalog stored as iframe entries in JSON format:</p>
           <pre class="json-code" id="jsonCodeOutput"></pre>
           <div class="modal-footer">

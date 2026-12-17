@@ -8,5 +8,45 @@
     "thumbnail": "",
     "accent": "amber",
     "iframe": "<iframe allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://classroomlesson.github.io/basic-ruffle-player/html/ragdoll_archers/index.html\" title=\"Ragdoll Archers\" style=\"width: 100%; height: 100%; border: none;\"></iframe>"
+  },
+  {
+    "id": "ragdoll-hit",
+    "title": "Ragdoll Hit",
+    "category": "Action",
+    "controls": "Arrow Keys or WASD + Space",
+    "description": "Physics-driven ragdoll combat arena where you knock opponents off ledges with weapons and momentum.",
+    "thumbnail": "",
+    "accent": "emerald",
+    "iframe": "<iframe src=\"https://script.google.com/macros/s/AKfycbzzNT1A9CHJfe5SdBYg2spnQppy_2lS-crtQn9wC6PYl9osBNf6yQZtq5UzvU36mpG0/exec\" title=\"Ragdoll Hit Unblocked | StaticQuasar931\" loading=\"eager\" allow=\"autoplay; fullscreen; gamepad; pointer-lock\" allowfullscreen=\"\" sandbox=\"allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>"
+  },
+  {
+    "id": "ddlc",
+    "title": "Doki Doki Literature Club",
+    "category": "Story",
+    "controls": "Mouse Click or Space / Enter",
+    "description": "Interactive psychological visual novel set in a high school literature club with branching choices.",
+    "thumbnail": "",
+    "accent": "emerald",
+    "iframe": "<iframe allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://classroomlesson.github.io/basic-ruffle-player/html/ddlc/index.html\" title=\"Doki Doki Literature Club\" style=\"width: 100%; height: 100%; border: none;\"></iframe>"
+  },
+  {
+    "id": "tag-game",
+    "title": "TAG",
+    "category": "Arcade",
+    "controls": "WASD / Arrow Keys / IJKL (1–4 Players)",
+    "description": "Fast-paced local multiplayer platform chase across arenas with jump pads, portals, and changing tag timers.",
+    "thumbnail": "",
+    "accent": "amber",
+    "iframe": "<iframe src=\"https://script.google.com/macros/s/AKfycby64edaPvqjpIk-9_Ri2umJM-e1fP8-GOjrf8axQE_CpQevjuklHDgl7-lsEx59eKwi/exec\" title=\"TAG (Official Tag Game .io) Unblocked\" referrerpolicy=\"no-referrer-when-downgrade\" allow=\"fullscreen; autoplay; gamepad; clipboard-read; clipboard-write\" allowfullscreen=\"\" style=\"width: 100%; height: 100%; border: none;\"></iframe>"
+  },
+  {
+    "id": "fnae",
+    "title": "Five Nights at Epstein's (FNAE)",
+    "category": "Arcade",
+    "controls": "Mouse Click & Keyboard",
+    "description": "Night-shift security camera and survival defense browser game.",
+    "thumbnail": "",
+    "accent": "amber",
+    "iframe": "<iframe src=\"https://script.google.com/macros/s/AKfycbziv7h2mmwvAen4rGALCP6CbEACJujaQFrcwMWQvYdW1BGIqrj_pvZMACw4qKPf_heR6A/exec\" title=\"Five Nights at Epstein’s (FNAE) Official Newest Version Unblocked\" referrerpolicy=\"no-referrer-when-downgrade\" allow=\"fullscreen; autoplay; gamepad; clipboard-read; clipboard-write\" allowfullscreen=\"\" style=\"width: 100%; height: 100%; border: none;\"></iframe>"
   }
 ]
