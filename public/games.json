@@ -58,5 +58,15 @@
     "thumbnail": "",
     "accent": "amber",
     "iframe": "<iframe allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://classroomlesson.github.io/basic-ruffle-player/html/drift_boss/index.html\" title=\"Drift Boss\" style=\"width: 100%; height: 100%; border: none;\"></iframe>"
+  },
+  {
+    "id": "geometry-dash",
+    "title": "Geometry Dash",
+    "category": "Arcade",
+    "controls": "Click, Up Arrow, or Space to Jump",
+    "description": "Rhythm-based side-scrolling platformer where you jump and fly over spikes synced to the beat.",
+    "thumbnail": "",
+    "accent": "emerald",
+    "iframe": "<iframe src=\"https://script.google.com/macros/s/AKfycbyVFd8q8QBt34-uKsW_eyRokSfnkE6q28KolFvPhcUsACOCmdnghlrnWlmksmxbMcVm/exec\" title=\"Geometry Dash Unblocked Game\" allow=\"fullscreen; autoplay; clipboard-read; clipboard-write\" allowfullscreen=\"\" referrerpolicy=\"no-referrer-when-downgrade\" loading=\"eager\"></iframe>"
   }
 ]

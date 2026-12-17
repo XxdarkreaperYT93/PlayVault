@@ -2,6 +2,7 @@ const FAVORITES_KEY = 'playvault_favorites';
 const CURVE_COLORS = ['#2d70b3', '#c74440', '#2f7245', '#6042a6', '#fa7e19'];
 
 const state = {
+  mode: 'graphing', // 'graphing' | 'playvault'
   games: [],
   activeCategory: 'All',
   searchQuery: '',
@@ -11,7 +12,7 @@ const state = {
   graph: {
     centerX: 0,
     centerY: 0,
-    scale: 44, // pixels per unit
+    scale: 44,
     dragging: false,
     lastX: 0,
     lastY: 0,
@@ -20,6 +21,11 @@ const state = {
 };
 
 const els = {
+  // Mode shells
+  graphingShell: document.getElementById('graphingShell'),
+  playvaultShell: document.getElementById('playvaultShell'),
+  enterDarkSideBtn: document.getElementById('enterDarkSideBtn'),
+  // Graphing mode
   sideDrawer: document.getElementById('sideDrawer'),
   sideTabToggle: document.getElementById('sideTabToggle'),
   sideTabArrow: document.getElementById('sideTabArrow'),
@@ -40,18 +46,35 @@ const els = {
   searchInput: document.getElementById('searchInput'),
   catalogCount: document.getElementById('catalogCount'),
   gameList: document.getElementById('gameList'),
-  openRequestBtn: document.getElementById('openRequestBtn'),
+  brandHome: document.getElementById('brandHome'),
+  // PlayVault mode
+  pvBrandHome: document.getElementById('pvBrandHome'),
+  pvStageSection: document.getElementById('pvStageSection'),
+  pvStageTitle: document.getElementById('pvStageTitle'),
+  pvStageMeta: document.getElementById('pvStageMeta'),
+  pvStageFavBtn: document.getElementById('pvStageFavBtn'),
+  pvStageReloadBtn: document.getElementById('pvStageReloadBtn'),
+  pvStageFullscreenBtn: document.getElementById('pvStageFullscreenBtn'),
+  pvStageCloseBtn: document.getElementById('pvStageCloseBtn'),
+  pvIframeContainer: document.getElementById('pvIframeContainer'),
+  pvPlayFeaturedBtn: document.getElementById('pvPlayFeaturedBtn'),
+  pvHeroMediaBtn: document.getElementById('pvHeroMediaBtn'),
+  pvHeroCover: document.getElementById('pvHeroCover'),
+  pvHeroMediaMeta: document.getElementById('pvHeroMediaMeta'),
+  pvHeroMediaTitle: document.getElementById('pvHeroMediaTitle'),
+  pvCategoryTabs: document.getElementById('pvCategoryTabs'),
+  pvSearchInput: document.getElementById('pvSearchInput'),
+  pvCatalogCount: document.getElementById('pvCatalogCount'),
+  pvGameGrid: document.getElementById('pvGameGrid'),
+  // Shared Modals
   requestModalBackdrop: document.getElementById('requestModalBackdrop'),
   closeRequestModalBtn: document.getElementById('closeRequestModalBtn'),
   ackRequestBtn: document.getElementById('ackRequestBtn'),
   closeModalBtn: document.getElementById('closeModalBtn'),
   modalBackdrop: document.getElementById('modalBackdrop'),
   jsonCodeOutput: document.getElementById('jsonCodeOutput'),
-  viewJsonBtn: document.getElementById('viewJsonBtn'),
-  downloadJsonBtn: document.getElementById('downloadJsonBtn'),
   copyJsonBtn: document.getElementById('copyJsonBtn'),
   modalDownloadBtn: document.getElementById('modalDownloadBtn'),
-  brandHome: document.getElementById('brandHome'),
 };
 
 function loadJsonArray(key) {
@@ -120,6 +143,70 @@ function buildSafeIframeElement(iframeHtml, fallbackTitle) {
   return frame;
 }
 
+function renderCustomSvgCover(game) {
+  if (!game) {
+    return `
+      <div class="pv-cover-fallback">
+        <svg viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+          <rect x="44" y="28" width="152" height="104" rx="10" fill="#0f172a" stroke="rgba(148,163,184,0.28)" stroke-width="2"/>
+          <polygon points="108,60 108,100 142,80" fill="#f59e0b"/>
+        </svg>
+      </div>
+    `;
+  }
+  if (game.id === 'ddlc' || game.category === 'Story') {
+    return `
+      <div class="pv-cover-fallback accent-emerald">
+        <svg viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+          <rect x="68" y="22" width="104" height="116" rx="8" fill="#1e293b" stroke="#f8fafc" stroke-width="2.5"/>
+          <rect x="68" y="22" width="18" height="116" rx="4" fill="#f59e0b"/>
+          <line x1="100" y1="52" x2="154" y2="52" stroke="rgba(248,250,252,0.55)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="100" y1="72" x2="146" y2="72" stroke="rgba(148,163,184,0.45)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="100" y1="92" x2="138" y2="92" stroke="rgba(148,163,184,0.45)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="148,22 148,50 156,43 164,50 164,22" fill="#ef4444"/>
+        </svg>
+      </div>
+    `;
+  }
+  if (game.id === 'tag-game' || game.category === 'Arcade') {
+    return `
+      <div class="pv-cover-fallback">
+        <svg viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+          <rect x="26" y="114" width="188" height="14" rx="4" fill="#1e293b"/>
+          <rect x="64" y="76" width="56" height="10" rx="4" fill="#334155"/>
+          <rect x="136" y="54" width="56" height="10" rx="4" fill="#334155"/>
+          <rect x="78" y="48" width="24" height="24" rx="5" fill="#10b981"/>
+          <rect x="150" y="26" width="24" height="24" rx="5" fill="#f59e0b"/>
+          <polygon points="162,10 156,20 168,20" fill="#ef4444"/>
+        </svg>
+      </div>
+    `;
+  }
+  if (game.id === 'ragdoll-archers' || game.category === 'Action') {
+    return `
+      <div class="pv-cover-fallback">
+        <svg viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+          <circle cx="164" cy="80" r="42" fill="#1e293b" stroke="#f8fafc" stroke-width="5"/>
+          <circle cx="164" cy="80" r="26" fill="#0f172a" stroke="#f59e0b" stroke-width="5"/>
+          <circle cx="164" cy="80" r="10" fill="#ef4444"/>
+          <line x1="42" y1="80" x2="156" y2="80" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="164,80 148,72 152,80 148,88" fill="#f8fafc"/>
+          <path d="M56 32 Q28 80 56 128" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+          <line x1="56" y1="32" x2="56" y2="128" stroke="rgba(248,250,252,0.35)" stroke-width="1.5"/>
+        </svg>
+      </div>
+    `;
+  }
+  return `
+    <div class="pv-cover-fallback accent-emerald">
+      <svg viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+        <rect x="44" y="28" width="152" height="104" rx="10" fill="#0f172a" stroke="rgba(148,163,184,0.28)" stroke-width="2"/>
+        <polygon points="108,60 108,100 142,80" fill="#f59e0b"/>
+      </svg>
+    </div>
+  `;
+}
+
 function getFilteredGames() {
   const query = state.searchQuery.trim().toLowerCase();
   return state.games.filter((game) => {
@@ -140,21 +227,18 @@ function getFilteredGames() {
   });
 }
 
-function renderGames() {
-  const filtered = getFilteredGames();
+function renderGraphingList(filtered) {
   els.catalogCount.textContent = String(filtered.length);
-
   if (filtered.length === 0) {
     els.gameList.innerHTML = '';
     const empty = document.createElement('p');
     empty.className = 'empty-state';
-    if (state.games.length === 0) {
-      empty.textContent = 'No games in catalog yet. Click "Ask jo for more game requests" to request one.';
-    } else if (state.activeCategory === 'Favorites') {
-      empty.textContent = 'No saved games yet. Click the heart icon on any row to bookmark it.';
-    } else {
-      empty.textContent = 'No matching entries found.';
-    }
+    empty.textContent =
+      state.games.length === 0
+        ? 'No games in catalog yet.'
+        : state.activeCategory === 'Favorites'
+          ? 'No saved games yet.'
+          : 'No matching entries found.';
     els.gameList.appendChild(empty);
     return;
   }
@@ -210,10 +294,118 @@ function renderGames() {
   });
 }
 
-function updateStageFavButton(gameId) {
+function updatePlayVaultHero() {
+  const first = state.games[0];
+  if (first) {
+    els.pvPlayFeaturedBtn.textContent = `Play ${first.title}`;
+    els.pvHeroMediaMeta.textContent = `Featured · ${first.category} · ${first.controls || 'Keyboard / Mouse'}`;
+    els.pvHeroMediaTitle.textContent = first.title;
+    els.pvHeroCover.outerHTML = renderCustomSvgCover(first).replace('class="pv-cover-fallback', 'id="pvHeroCover" class="pv-cover-fallback');
+    els.pvHeroCover = document.getElementById('pvHeroCover');
+  } else {
+    els.pvPlayFeaturedBtn.textContent = 'Ask jo for more game requests';
+    els.pvHeroMediaMeta.textContent = 'JSON Catalog';
+    els.pvHeroMediaTitle.textContent = 'Ask jo for more game requests';
+  }
+}
+
+function renderPlayVaultGrid(filtered) {
+  updatePlayVaultHero();
+  els.pvCatalogCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'game' : 'games'}`;
+
+  if (filtered.length === 0) {
+    els.pvGameGrid.innerHTML = '';
+    const empty = document.createElement('p');
+    empty.className = 'pv-status-message';
+    empty.textContent =
+      state.activeCategory === 'Favorites'
+        ? 'No favorite games saved yet. Click the heart icon on any game card to pin it here.'
+        : 'No games matched your current filter.';
+    els.pvGameGrid.appendChild(empty);
+    return;
+  }
+
+  els.pvGameGrid.innerHTML = '';
+  for (const game of filtered) {
+    const isFav = state.favorites.has(game.id);
+    const isPlaying = state.activeGameId === game.id;
+
+    const card = document.createElement('article');
+    card.className = `pv-game-card${isPlaying ? ' is-playing' : ''}`;
+
+    const coverBtn = document.createElement('button');
+    coverBtn.type = 'button';
+    coverBtn.className = 'pv-card-cover';
+    coverBtn.setAttribute('aria-label', `Launch ${game.title}`);
+    coverBtn.innerHTML = renderCustomSvgCover(game);
+    coverBtn.addEventListener('click', () => launchGame(game.id));
+
+    const body = document.createElement('div');
+    body.className = 'pv-card-body';
+
+    const head = document.createElement('div');
+    head.className = 'pv-card-head';
+
+    const titleBtn = document.createElement('button');
+    titleBtn.type = 'button';
+    titleBtn.className = 'pv-card-title-btn';
+    titleBtn.textContent = game.title;
+    titleBtn.addEventListener('click', () => launchGame(game.id));
+
+    const favBtn = document.createElement('button');
+    favBtn.type = 'button';
+    favBtn.className = `pv-fav-btn${isFav ? ' active' : ''}`;
+    favBtn.setAttribute('aria-label', isFav ? `Remove ${game.title} from favorites` : `Favorite ${game.title}`);
+    favBtn.textContent = isFav ? '♥' : '♡';
+    favBtn.addEventListener('click', () => toggleFavorite(game.id));
+
+    head.append(titleBtn, favBtn);
+
+    const meta = document.createElement('div');
+    meta.className = 'pv-card-meta';
+    meta.textContent = `${game.category} · ${game.controls || 'Keyboard / Mouse'}`;
+
+    const desc = document.createElement('p');
+    desc.className = 'pv-card-desc';
+    desc.textContent = game.description || 'Playable browser game stored in JSON catalog.';
+
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = `pv-btn ${isPlaying ? 'pv-btn-secondary is-active' : 'pv-btn-primary'} pv-play-btn`;
+    playBtn.textContent = isPlaying ? 'Now Playing' : 'Play Game';
+    playBtn.addEventListener('click', () => launchGame(game.id));
+
+    body.append(head, meta, desc, playBtn);
+    card.append(coverBtn, body);
+    els.pvGameGrid.appendChild(card);
+  }
+}
+
+function renderGames() {
+  const filtered = getFilteredGames();
+  renderGraphingList(filtered);
+  renderPlayVaultGrid(filtered);
+}
+
+function updateStageFavButtons(gameId) {
   const isFav = state.favorites.has(gameId);
   els.stageFavBtn.textContent = isFav ? 'Saved' : 'Save';
   els.stageFavBtn.classList.toggle('is-active', isFav);
+  els.pvStageFavBtn.textContent = isFav ? 'Favorited' : 'Favorite';
+  els.pvStageFavBtn.classList.toggle('is-active', isFav);
+}
+
+function mountIframeInto(container, game) {
+  container.innerHTML = '';
+  const frameEl = buildSafeIframeElement(game.iframe, game.title);
+  if (frameEl) {
+    container.appendChild(frameEl);
+  } else {
+    const errBox = document.createElement('div');
+    errBox.className = 'iframe-error';
+    errBox.textContent = 'Unable to load this iframe source URL.';
+    container.appendChild(errBox);
+  }
 }
 
 function launchGame(gameId) {
@@ -221,46 +413,88 @@ function launchGame(gameId) {
   if (!game) return;
 
   state.activeGameId = game.id;
+  updateStageFavButtons(game.id);
+
+  const metaLine = `${game.category} · ${game.controls || 'Keyboard / Mouse'}`;
   els.stageTitle.textContent = game.title;
-  els.stageMeta.textContent = `${game.category} · ${game.controls || 'Keyboard / Mouse'}`;
-  updateStageFavButton(game.id);
+  els.stageMeta.textContent = metaLine;
+  els.pvStageTitle.textContent = game.title;
+  els.pvStageMeta.textContent = metaLine;
 
-  els.iframeContainer.innerHTML = '';
-  const frameEl = buildSafeIframeElement(game.iframe, game.title);
-  if (frameEl) {
-    els.iframeContainer.appendChild(frameEl);
+  if (state.mode === 'graphing') {
+    els.pvIframeContainer.innerHTML = '';
+    els.pvStageSection.classList.add('hidden');
+    mountIframeInto(els.iframeContainer, game);
+    els.graphView.classList.add('hidden');
+    els.stageSection.classList.remove('hidden');
   } else {
-    const errBox = document.createElement('div');
-    errBox.className = 'iframe-error';
-    errBox.textContent = 'Unable to load this iframe source URL.';
-    els.iframeContainer.appendChild(errBox);
+    els.iframeContainer.innerHTML = '';
+    els.stageSection.classList.add('hidden');
+    mountIframeInto(els.pvIframeContainer, game);
+    els.pvStageSection.classList.remove('hidden');
+    els.pvStageSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-
-  els.graphView.classList.add('hidden');
-  els.stageSection.classList.remove('hidden');
   renderGames();
 }
 
 function closeStage() {
   state.activeGameId = null;
   els.iframeContainer.innerHTML = '';
+  els.pvIframeContainer.innerHTML = '';
   els.stageSection.classList.add('hidden');
-  els.graphView.classList.remove('hidden');
+  els.pvStageSection.classList.add('hidden');
+  if (state.mode === 'graphing') {
+    els.graphView.classList.remove('hidden');
+    drawGraph();
+  }
   renderGames();
-  drawGraph();
+}
+
+function switchMode(nextMode) {
+  if (state.mode === nextMode) return;
+  const activeId = state.activeGameId;
+  els.iframeContainer.innerHTML = '';
+  els.pvIframeContainer.innerHTML = '';
+  els.stageSection.classList.add('hidden');
+  els.pvStageSection.classList.add('hidden');
+
+  state.mode = nextMode;
+  const isPlayVault = nextMode === 'playvault';
+
+  document.body.classList.toggle('is-playvault', isPlayVault);
+  els.graphingShell.classList.toggle('hidden', isPlayVault);
+  els.playvaultShell.classList.toggle('hidden', !isPlayVault);
+  document.title = isPlayVault
+    ? 'PlayVault Arcade — Unblocked Browser Games'
+    : 'Graphing Calculator — Untitled Graph';
+
+  if (activeId) {
+    launchGame(activeId);
+  } else if (!isPlayVault) {
+    els.graphView.classList.remove('hidden');
+    drawGraph();
+  } else {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
 }
 
 function toggleFavorite(gameId) {
   if (state.favorites.has(gameId)) state.favorites.delete(gameId);
   else state.favorites.add(gameId);
   saveFavorites();
-  if (state.activeGameId === gameId) updateStageFavButton(gameId);
+  if (state.activeGameId === gameId) updateStageFavButtons(gameId);
   renderGames();
 }
 
 function setCategory(category) {
   state.activeCategory = category;
+
   els.categoryTabs.querySelectorAll('.tab-btn').forEach((btn) => {
+    const active = btn.dataset.category === category;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  els.pvCategoryTabs.querySelectorAll('.pv-tab-btn').forEach((btn) => {
     const active = btn.dataset.category === category;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-selected', String(active));
@@ -268,7 +502,8 @@ function setCategory(category) {
   document.querySelectorAll('[data-nav-category]').forEach((link) => {
     link.classList.toggle('active', link.dataset.navCategory === category);
   });
-  if (!state.drawerOpen) toggleDrawer(true);
+
+  if (state.mode === 'graphing' && !state.drawerOpen) toggleDrawer(true);
   renderGames();
 }
 
@@ -280,7 +515,7 @@ function toggleDrawer(forceState) {
   setTimeout(drawGraph, 220);
 }
 
-// Interactive Desmos-style Coordinate Graphing Canvas
+// Interactive Coordinate Graphing Canvas
 function niceStep(rawStep) {
   const pow = Math.pow(10, Math.floor(Math.log10(rawStep)));
   const norm = rawStep / pow;
@@ -292,7 +527,7 @@ function niceStep(rawStep) {
 
 function drawGraph() {
   const canvas = els.graphCanvas;
-  if (!canvas || els.graphView.classList.contains('hidden')) return;
+  if (state.mode !== 'graphing' || !canvas || els.graphView.classList.contains('hidden')) return;
   const rect = canvas.parentElement.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
 
@@ -322,7 +557,6 @@ function drawGraph() {
   const majorStep = niceStep(85 / scale);
   const minorStep = majorStep / 5;
 
-  // Minor gridlines
   ctx.strokeStyle = '#f1f3f5';
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -338,7 +572,6 @@ function drawGraph() {
   }
   ctx.stroke();
 
-  // Major gridlines
   ctx.strokeStyle = '#dcdfe4';
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -354,7 +587,6 @@ function drawGraph() {
   }
   ctx.stroke();
 
-  // Axes
   const originX = worldToScreenX(0);
   const originY = worldToScreenY(0);
   ctx.strokeStyle = '#4b5563';
@@ -370,7 +602,6 @@ function drawGraph() {
   }
   ctx.stroke();
 
-  // Axis tick labels
   ctx.fillStyle = '#4b5563';
   ctx.font = '11px "JetBrains Mono", monospace';
   const labelY = Math.min(h - 16, Math.max(14, originY + 14));
@@ -379,17 +610,13 @@ function drawGraph() {
   ctx.textAlign = 'center';
   for (let x = Math.floor(minX / majorStep) * majorStep; x <= maxX; x += majorStep) {
     if (Math.abs(x) < majorStep * 0.1) continue;
-    const sx = worldToScreenX(x);
-    const label = Number(x.toFixed(4)).toString();
-    ctx.fillText(label, sx, labelY);
+    ctx.fillText(Number(x.toFixed(4)).toString(), worldToScreenX(x), labelY);
   }
 
   ctx.textAlign = 'left';
   for (let y = Math.floor(minY / majorStep) * majorStep; y <= maxY; y += majorStep) {
     if (Math.abs(y) < majorStep * 0.1) continue;
-    const sy = worldToScreenY(y);
-    const label = Number(y.toFixed(4)).toString();
-    ctx.fillText(label, labelX, sy + 4);
+    ctx.fillText(Number(y.toFixed(4)).toString(), labelX, worldToScreenY(y) + 4);
   }
 
   const plotCurve = (fn, color) => {
@@ -398,8 +625,7 @@ function drawGraph() {
     ctx.beginPath();
     let started = false;
     for (let sx = 0; sx <= w; sx += 2) {
-      const wx = screenToWorldX(sx);
-      const wy = fn(wx);
+      const wy = fn(screenToWorldX(sx));
       if (!Number.isFinite(wy)) {
         started = false;
         continue;
@@ -419,15 +645,9 @@ function drawGraph() {
     ctx.stroke();
   };
 
-  if (state.graph.visibleEquations.has('sine')) {
-    plotCurve((x) => 2 * Math.sin(x), '#2d70b3');
-  }
-  if (state.graph.visibleEquations.has('quad')) {
-    plotCurve((x) => 0.25 * x * x - 2, '#c74440');
-  }
-  if (state.graph.visibleEquations.has('cos')) {
-    plotCurve((x) => Math.cos(1.5 * x), '#2f7245');
-  }
+  if (state.graph.visibleEquations.has('sine')) plotCurve((x) => 2 * Math.sin(x), '#2d70b3');
+  if (state.graph.visibleEquations.has('quad')) plotCurve((x) => 0.25 * x * x - 2, '#c74440');
+  if (state.graph.visibleEquations.has('cos')) plotCurve((x) => Math.cos(1.5 * x), '#2f7245');
 }
 
 function openRequestModal() {
@@ -471,46 +691,84 @@ async function loadGamesCatalog() {
     renderGames();
   } catch {
     els.gameList.innerHTML = '<p class="empty-state">Could not load games.json.</p>';
+    els.pvGameGrid.innerHTML = '<p class="pv-status-message">Could not load games.json.</p>';
   }
 }
 
-// Event bindings
+// Mode switching bindings
+els.enterDarkSideBtn.addEventListener('click', () => switchMode('playvault'));
+document.querySelectorAll('.enter-graphing-trigger').forEach((btn) => {
+  btn.addEventListener('click', () => switchMode('graphing'));
+});
+
+// Graphing mode bindings
 els.sideTabToggle.addEventListener('click', () => toggleDrawer());
 els.brandHome.addEventListener('click', (e) => {
   e.preventDefault();
   closeStage();
 });
+els.pvBrandHome.addEventListener('click', (e) => {
+  e.preventDefault();
+  closeStage();
+});
 
 els.stageCloseBtn.addEventListener('click', closeStage);
-els.stageFavBtn.addEventListener('click', () => {
-  if (state.activeGameId) toggleFavorite(state.activeGameId);
+els.pvStageCloseBtn.addEventListener('click', closeStage);
+
+[els.stageFavBtn, els.pvStageFavBtn].forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (state.activeGameId) toggleFavorite(state.activeGameId);
+  });
 });
-els.stageReloadBtn.addEventListener('click', () => {
-  if (state.activeGameId) launchGame(state.activeGameId);
+
+[els.stageReloadBtn, els.pvStageReloadBtn].forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (state.activeGameId) launchGame(state.activeGameId);
+  });
 });
+
 els.stageFullscreenBtn.addEventListener('click', () => {
   const frame = els.iframeContainer.querySelector('iframe');
-  if (frame && frame.requestFullscreen) {
-    frame.requestFullscreen().catch(() => {});
-  }
+  if (frame && frame.requestFullscreen) frame.requestFullscreen().catch(() => {});
 });
+els.pvStageFullscreenBtn.addEventListener('click', () => {
+  const frame = els.pvIframeContainer.querySelector('iframe');
+  if (frame && frame.requestFullscreen) frame.requestFullscreen().catch(() => {});
+});
+
+function handlePlayVaultFeatured() {
+  if (state.games.length > 0) launchGame(state.games[0].id);
+  else openRequestModal();
+}
+
+els.pvPlayFeaturedBtn.addEventListener('click', handlePlayVaultFeatured);
+els.pvHeroMediaBtn.addEventListener('click', handlePlayVaultFeatured);
 
 els.categoryTabs.addEventListener('click', (e) => {
   const btn = e.target.closest('.tab-btn');
   if (btn && btn.dataset.category) setCategory(btn.dataset.category);
 });
+els.pvCategoryTabs.addEventListener('click', (e) => {
+  const btn = e.target.closest('.pv-tab-btn');
+  if (btn && btn.dataset.category) setCategory(btn.dataset.category);
+});
 
 document.querySelectorAll('[data-nav-category]').forEach((link) => {
   link.addEventListener('click', (e) => {
-    e.preventDefault();
+    if (state.mode === 'graphing') e.preventDefault();
     setCategory(link.dataset.navCategory);
   });
 });
 
-els.searchInput.addEventListener('input', (e) => {
+function handleSearchInput(e) {
   state.searchQuery = e.target.value;
+  els.searchInput.value = state.searchQuery;
+  els.pvSearchInput.value = state.searchQuery;
   renderGames();
-});
+}
+
+els.searchInput.addEventListener('input', handleSearchInput);
+els.pvSearchInput.addEventListener('input', handleSearchInput);
 
 document.querySelectorAll('.eq-row').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -571,20 +829,27 @@ els.graphCanvas.addEventListener(
 );
 window.addEventListener('resize', drawGraph);
 
-els.openRequestBtn.addEventListener('click', openRequestModal);
+// Shared modal bindings
+document.querySelectorAll('.open-request-trigger').forEach((btn) => {
+  btn.addEventListener('click', openRequestModal);
+});
 els.closeRequestModalBtn.addEventListener('click', closeRequestModal);
 els.ackRequestBtn.addEventListener('click', closeRequestModal);
 els.requestModalBackdrop.addEventListener('click', (e) => {
   if (e.target === els.requestModalBackdrop) closeRequestModal();
 });
 
-els.viewJsonBtn.addEventListener('click', openJsonModal);
+document.querySelectorAll('.view-json-trigger').forEach((btn) => {
+  btn.addEventListener('click', openJsonModal);
+});
 els.closeModalBtn.addEventListener('click', closeJsonModal);
 els.modalBackdrop.addEventListener('click', (e) => {
   if (e.target === els.modalBackdrop) closeJsonModal();
 });
 
-els.downloadJsonBtn.addEventListener('click', downloadCatalogJson);
+document.querySelectorAll('.download-json-trigger').forEach((btn) => {
+  btn.addEventListener('click', downloadCatalogJson);
+});
 els.modalDownloadBtn.addEventListener('click', downloadCatalogJson);
 els.copyJsonBtn.addEventListener('click', async () => {
   try {

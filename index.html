@@ -18,116 +18,238 @@
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
-    <header class="calc-header">
-      <div class="header-inner">
-        <a href="#top" class="brand" id="brandHome">Graphing Calculator</a>
+    <!-- GRAPHING MODE (Desmos Style) -->
+    <div id="graphingShell" class="graphing-shell">
+      <header class="calc-header">
+        <div class="header-inner">
+          <a href="#top" class="brand" id="brandHome">Graphing Calculator</a>
 
-        <nav class="main-nav" aria-label="Catalog categories">
-          <a href="#catalog" class="nav-link active" data-nav-category="All">All</a>
-          <a href="#catalog" class="nav-link" data-nav-category="Arcade">Arcade</a>
-          <a href="#catalog" class="nav-link" data-nav-category="Puzzle">Puzzle</a>
-          <a href="#catalog" class="nav-link" data-nav-category="Action">Action</a>
-          <a href="#catalog" class="nav-link" data-nav-category="Story">Story</a>
-        </nav>
+          <nav class="main-nav" aria-label="Catalog categories">
+            <a href="#catalog" class="nav-link active" data-nav-category="All">All</a>
+            <a href="#catalog" class="nav-link" data-nav-category="Arcade">Arcade</a>
+            <a href="#catalog" class="nav-link" data-nav-category="Puzzle">Puzzle</a>
+            <a href="#catalog" class="nav-link" data-nav-category="Action">Action</a>
+            <a href="#catalog" class="nav-link" data-nav-category="Story">Story</a>
+          </nav>
 
-        <div class="header-action">
-          <button type="button" class="btn btn-primary" id="openRequestBtn">Ask jo for more game requests</button>
-        </div>
-      </div>
-    </header>
-
-    <main id="top" class="workspace">
-      <aside class="side-drawer" id="sideDrawer" aria-label="Game catalog side panel">
-        <div class="drawer-toolbar">
-          <div class="drawer-title-row">
-            <h1 class="drawer-heading">Game Catalog</h1>
-            <span class="catalog-count" id="catalogCount">0</span>
-          </div>
-
-          <div class="search-field">
-            <input
-              type="search"
-              id="searchInput"
-              placeholder="Filter catalog..."
-              aria-label="Search games"
-            />
-          </div>
-
-          <div class="segmented-tabs" role="tablist" aria-label="Filter games by category" id="categoryTabs">
-            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="All">All</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Arcade">Arcade</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Action">Action</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Story">Story</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Favorites">Saved</button>
+          <div class="header-action">
+            <button type="button" class="btn btn-primary open-request-trigger">Ask jo for more game requests</button>
           </div>
         </div>
+      </header>
 
-        <div class="expression-list" id="gameList">
-          <p class="empty-state">Loading games.json...</p>
-        </div>
-
-        <div class="drawer-footer">
-          <button type="button" class="text-link" id="viewJsonBtn">Inspect games.json</button>
-          <button type="button" class="text-link" id="downloadJsonBtn">Download JSON</button>
-        </div>
-      </aside>
-
-      <button
-        type="button"
-        class="side-tab-toggle"
-        id="sideTabToggle"
-        aria-expanded="true"
-        aria-controls="sideDrawer"
-        title="Toggle game catalog side tab"
-      >
-        <span class="tab-arrow" id="sideTabArrow">«</span>
-        <span class="tab-label">Games</span>
-      </button>
-
-      <section class="graph-stage" aria-label="Graphing canvas and game viewport">
-        <div class="graph-view" id="graphView">
-          <canvas id="graphCanvas" aria-label="Interactive coordinate plane"></canvas>
-
-          <div class="graph-expressions-overlay" aria-label="Sample plotted equations">
-            <button type="button" class="eq-row active" data-eq="sine">
-              <span class="eq-swatch eq-blue" aria-hidden="true"></span>
-              <span class="eq-formula">y = 2 sin(x)</span>
-            </button>
-            <button type="button" class="eq-row active" data-eq="quad">
-              <span class="eq-swatch eq-red" aria-hidden="true"></span>
-              <span class="eq-formula">y = 0.25x² − 2</span>
-            </button>
-            <button type="button" class="eq-row" data-eq="cos">
-              <span class="eq-swatch eq-green" aria-hidden="true"></span>
-              <span class="eq-formula">y = cos(1.5x)</span>
-            </button>
-          </div>
-
-          <div class="graph-zoom-controls" aria-label="Graph zoom controls">
-            <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Zoom in" title="Zoom in">+</button>
-            <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out" title="Zoom out">−</button>
-            <button type="button" class="zoom-btn" id="zoomResetBtn" aria-label="Reset graph view" title="Default viewport">⌂</button>
-          </div>
-        </div>
-
-        <div class="game-viewport hidden" id="stageSection">
-          <div class="stage-bar">
-            <div class="stage-meta">
-              <h2 class="stage-title" id="stageTitle">Game Title</h2>
-              <span class="stage-sub" id="stageMeta">Category · Controls</span>
+      <main id="top" class="workspace">
+        <aside class="side-drawer" id="sideDrawer" aria-label="Game catalog side panel">
+          <div class="drawer-toolbar">
+            <div class="drawer-title-row">
+              <h1 class="drawer-heading">Game Catalog</h1>
+              <span class="catalog-count" id="catalogCount">0</span>
             </div>
-            <div class="stage-controls">
-              <button type="button" class="btn btn-secondary" id="stageFavBtn">Save</button>
-              <button type="button" class="btn btn-secondary" id="stageReloadBtn">Reload</button>
-              <button type="button" class="btn btn-secondary" id="stageFullscreenBtn">Fullscreen</button>
-              <button type="button" class="btn btn-primary" id="stageCloseBtn">Back to Graph</button>
+
+            <div class="search-field">
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Filter catalog..."
+                aria-label="Search games"
+              />
+            </div>
+
+            <div class="segmented-tabs" role="tablist" aria-label="Filter games by category" id="categoryTabs">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="All">All</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Arcade">Arcade</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Action">Action</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Story">Story</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Favorites">Saved</button>
             </div>
           </div>
-          <div class="iframe-frame" id="iframeContainer"></div>
-        </div>
-      </section>
-    </main>
 
+          <div class="expression-list" id="gameList">
+            <p class="empty-state">Loading games.json...</p>
+          </div>
+
+          <div class="drawer-footer">
+            <button type="button" class="text-link view-json-trigger">Inspect games.json</button>
+            <button type="button" class="text-link download-json-trigger">Download JSON</button>
+          </div>
+        </aside>
+
+        <button
+          type="button"
+          class="side-tab-toggle"
+          id="sideTabToggle"
+          aria-expanded="true"
+          aria-controls="sideDrawer"
+          title="Toggle game catalog side tab"
+        >
+          <span class="tab-arrow" id="sideTabArrow">«</span>
+          <span class="tab-label">Games</span>
+        </button>
+
+        <section class="graph-stage" aria-label="Graphing canvas and game viewport">
+          <div class="graph-view" id="graphView">
+            <canvas id="graphCanvas" aria-label="Interactive coordinate plane"></canvas>
+
+            <div class="graph-expressions-overlay" aria-label="Sample plotted equations">
+              <button type="button" class="eq-row active" data-eq="sine">
+                <span class="eq-swatch eq-blue" aria-hidden="true"></span>
+                <span class="eq-formula">y = 2 sin(x)</span>
+              </button>
+              <button type="button" class="eq-row active" data-eq="quad">
+                <span class="eq-swatch eq-red" aria-hidden="true"></span>
+                <span class="eq-formula">y = 0.25x² − 2</span>
+              </button>
+              <button type="button" class="eq-row" data-eq="cos">
+                <span class="eq-swatch eq-green" aria-hidden="true"></span>
+                <span class="eq-formula">y = cos(1.5x)</span>
+              </button>
+            </div>
+
+            <div class="graph-zoom-controls" aria-label="Graph zoom controls">
+              <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Zoom in" title="Zoom in">+</button>
+              <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out" title="Zoom out">−</button>
+              <button type="button" class="zoom-btn" id="zoomResetBtn" aria-label="Reset graph view" title="Default viewport">⌂</button>
+            </div>
+          </div>
+
+          <div class="game-viewport hidden" id="stageSection">
+            <div class="stage-bar">
+              <div class="stage-meta">
+                <h2 class="stage-title" id="stageTitle">Game Title</h2>
+                <span class="stage-sub" id="stageMeta">Category · Controls</span>
+              </div>
+              <div class="stage-controls">
+                <button type="button" class="btn btn-secondary" id="stageFavBtn">Save</button>
+                <button type="button" class="btn btn-secondary" id="stageReloadBtn">Reload</button>
+                <button type="button" class="btn btn-secondary" id="stageFullscreenBtn">Fullscreen</button>
+                <button type="button" class="btn btn-primary" id="stageCloseBtn">Back to Graph</button>
+              </div>
+            </div>
+            <div class="iframe-frame" id="iframeContainer"></div>
+          </div>
+        </section>
+      </main>
+
+      <button type="button" class="corner-mode-btn dark-side-btn" id="enterDarkSideBtn">dark side</button>
+    </div>
+
+    <!-- PLAYVAULT MODE (Dark Side Arcade) -->
+    <div id="playvaultShell" class="playvault-shell hidden">
+      <header class="pv-header">
+        <div class="pv-container pv-header-inner">
+          <a href="#pv-top" class="pv-brand" id="pvBrandHome">PlayVault</a>
+
+          <nav class="pv-nav" aria-label="PlayVault categories">
+            <a href="#pv-library" class="pv-nav-link active" data-nav-category="All">All Games</a>
+            <a href="#pv-library" class="pv-nav-link" data-nav-category="Arcade">Arcade</a>
+            <a href="#pv-library" class="pv-nav-link" data-nav-category="Puzzle">Puzzle</a>
+            <a href="#pv-library" class="pv-nav-link" data-nav-category="Action">Action</a>
+            <a href="#pv-library" class="pv-nav-link" data-nav-category="Story">Story</a>
+          </nav>
+
+          <div class="pv-header-action">
+            <button type="button" class="pv-btn pv-btn-primary open-request-trigger">Ask jo for more game requests</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="pv-top" class="pv-main">
+        <section class="pv-stage-section hidden" id="pvStageSection" aria-label="Active game viewport">
+          <div class="pv-container">
+            <div class="pv-stage-shell">
+              <div class="pv-stage-bar">
+                <div class="pv-stage-meta">
+                  <h1 class="pv-stage-title" id="pvStageTitle">Game Title</h1>
+                  <p class="pv-stage-sub" id="pvStageMeta">Category · Controls</p>
+                </div>
+                <div class="pv-stage-controls">
+                  <button type="button" class="pv-btn pv-btn-secondary" id="pvStageFavBtn">Favorite</button>
+                  <button type="button" class="pv-btn pv-btn-secondary" id="pvStageReloadBtn">Reload</button>
+                  <button type="button" class="pv-btn pv-btn-secondary" id="pvStageFullscreenBtn">Fullscreen</button>
+                  <button type="button" class="pv-btn pv-btn-ghost" id="pvStageCloseBtn">Close</button>
+                </div>
+              </div>
+              <div class="pv-iframe-frame" id="pvIframeContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pv-hero-section">
+          <div class="pv-container pv-hero-grid">
+            <div class="pv-hero-copy">
+              <p class="pv-hero-kicker">Instant Browser Arcade · JSON Iframe Catalog</p>
+              <h1 class="pv-hero-heading">Unblocked games ready to play in one click</h1>
+              <p class="pv-hero-description">
+                Every title in the collection loads cleanly inside a sandboxed iframe powered by our portable JSON catalog.
+              </p>
+              <div class="pv-hero-actions">
+                <button type="button" class="pv-btn pv-btn-primary pv-btn-lg" id="pvPlayFeaturedBtn">Play Featured Game</button>
+                <button type="button" class="pv-btn pv-btn-secondary pv-btn-lg view-json-trigger">Inspect games.json</button>
+                <button type="button" class="pv-btn pv-btn-ghost pv-btn-lg enter-graphing-trigger">graphing</button>
+              </div>
+            </div>
+
+            <button type="button" class="pv-hero-media" id="pvHeroMediaBtn" aria-label="Launch featured game">
+              <div class="pv-cover-fallback" id="pvHeroCover"></div>
+              <div class="pv-hero-scrim">
+                <span class="pv-hero-media-meta" id="pvHeroMediaMeta">JSON Catalog</span>
+                <strong class="pv-hero-media-title" id="pvHeroMediaTitle">Featured Game</strong>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="pv-library-section" id="pv-library">
+          <div class="pv-container">
+            <div class="pv-library-toolbar">
+              <div class="pv-toolbar-heading">
+                <h2>Game Catalog</h2>
+                <span class="pv-catalog-count" id="pvCatalogCount">0 games</span>
+              </div>
+
+              <div class="pv-toolbar-controls">
+                <div class="pv-segmented-tabs" role="tablist" aria-label="Filter games by category" id="pvCategoryTabs">
+                  <button type="button" class="pv-tab-btn active" role="tab" aria-selected="true" data-category="All">All</button>
+                  <button type="button" class="pv-tab-btn" role="tab" aria-selected="false" data-category="Arcade">Arcade</button>
+                  <button type="button" class="pv-tab-btn" role="tab" aria-selected="false" data-category="Puzzle">Puzzle</button>
+                  <button type="button" class="pv-tab-btn" role="tab" aria-selected="false" data-category="Action">Action</button>
+                  <button type="button" class="pv-tab-btn" role="tab" aria-selected="false" data-category="Story">Story</button>
+                  <button type="button" class="pv-tab-btn" role="tab" aria-selected="false" data-category="Favorites">Favorites</button>
+                </div>
+
+                <div class="pv-search-field">
+                  <input
+                    type="search"
+                    id="pvSearchInput"
+                    placeholder="Search games or controls..."
+                    aria-label="Search PlayVault games"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="pv-game-grid" id="pvGameGrid">
+              <p class="pv-status-message">Loading catalog from games.json...</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="pv-footer">
+        <div class="pv-container pv-footer-inner">
+          <p class="pv-footer-note">PlayVault Arcade · Portable JSON Iframe Catalog</p>
+          <div class="pv-footer-links">
+            <button type="button" class="pv-text-link enter-graphing-trigger">graphing</button>
+            <button type="button" class="pv-text-link view-json-trigger">Inspect games.json</button>
+            <button type="button" class="pv-text-link download-json-trigger">Download JSON</button>
+          </div>
+        </div>
+      </footer>
+
+      <button type="button" class="corner-mode-btn graphing-return-btn enter-graphing-trigger">graphing</button>
+    </div>
+
+    <!-- SHARED MODALS -->
     <div class="modal-backdrop hidden" id="requestModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
       <div class="modal-panel modal-panel-sm">
         <div class="modal-header">
