@@ -102,7 +102,7 @@ function buildSafeIframeElement(iframeHtml, fallbackTitle) {
   const allowAttr = parsedFrame.getAttribute('allow');
   frame.setAttribute(
     'allow',
-    allowAttr || 'autoplay; fullscreen; gamepad; keyboard-map *; clipboard-write'
+    allowAttr || 'autoplay; fullscreen; camera *; gamepad; keyboard-map *; clipboard-write'
   );
 
   const scrollingAttr = parsedFrame.getAttribute('scrolling');
