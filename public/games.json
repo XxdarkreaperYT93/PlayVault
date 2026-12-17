@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "ragdoll-archers",
+    "title": "Ragdoll Archers",
+    "category": "Action",
+    "controls": "Mouse Aim & Shoot",
+    "description": "Physics-based stickman archery duels with upgrades, special arrows, and single or two-player modes.",
+    "thumbnail": "",
+    "accent": "amber",
+    "iframe": "<iframe allowfullscreen=\"\" allow=\"autoplay; fullscreen; camera; focus-without-user-activation *; monetization; gamepad; keyboard-map *; xr-spatial-tracking; clipboard-write\" scrolling=\"no\" sandbox=\"allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads\" src=\"https://classroomlesson.github.io/basic-ruffle-player/html/ragdoll_archers/index.html\" title=\"Ragdoll Archers\" style=\"width: 100%; height: 100%; border: none;\"></iframe>"
+  }
+]

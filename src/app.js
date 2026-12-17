@@ -90,36 +90,50 @@ function buildSafeIframeElement(iframeHtml, fallbackTitle) {
   frame.setAttribute('referrerpolicy', 'no-referrer');
   frame.setAttribute('loading', 'eager');
 
+  const allowAttr = parsedFrame.getAttribute('allow');
+  frame.setAttribute(
+    'allow',
+    allowAttr || 'autoplay; fullscreen; gamepad; keyboard-map *; clipboard-write'
+  );
+
+  const scrollingAttr = parsedFrame.getAttribute('scrolling');
+  if (scrollingAttr) {
+    frame.setAttribute('scrolling', scrollingAttr);
+  }
+
   const resolved = new URL(src, window.location.href);
   if (resolved.origin !== window.location.origin) {
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-pointer-lock');
+    const sandboxAttr = parsedFrame.getAttribute('sandbox');
+    frame.setAttribute(
+      'sandbox',
+      sandboxAttr ||
+        'allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-same-origin allow-downloads'
+    );
   }
   return frame;
 }
 
 function renderCustomSvgCover(game) {
-  const isEmerald = game.accent === 'emerald';
-  if (game.id === 'paddle-rally' || isEmerald) {
+  if (game.id === 'ragdoll-archers' || game.category === 'Action') {
     return `
-      <div class="card-cover-fallback accent-emerald">
+      <div class="card-cover-fallback">
         <svg viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
-          <line x1="120" y1="16" x2="120" y2="144" stroke="rgba(148,163,184,0.28)" stroke-width="2" stroke-dasharray="6 6"/>
-          <rect x="24" y="42" width="10" height="58" rx="4" fill="#10b981"/>
-          <rect x="206" y="64" width="10" height="58" rx="4" fill="#f8fafc"/>
-          <circle cx="136" cy="72" r="9" fill="#f59e0b"/>
+          <circle cx="164" cy="80" r="42" fill="#1e293b" stroke="#f8fafc" stroke-width="5"/>
+          <circle cx="164" cy="80" r="26" fill="#0f172a" stroke="#f59e0b" stroke-width="5"/>
+          <circle cx="164" cy="80" r="10" fill="#ef4444"/>
+          <line x1="42" y1="80" x2="156" y2="80" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="164,80 148,72 152,80 148,88" fill="#f8fafc"/>
+          <path d="M56 32 Q28 80 56 128" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+          <line x1="56" y1="32" x2="56" y2="128" stroke="rgba(248,250,252,0.35)" stroke-width="1.5"/>
         </svg>
       </div>
     `;
   }
   return `
-    <div class="card-cover-fallback">
+    <div class="card-cover-fallback accent-emerald">
       <svg viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
-        <rect x="74" y="0" width="26" height="52" rx="3" fill="#10b981"/>
-        <rect x="74" y="108" width="26" height="52" rx="3" fill="#10b981"/>
-        <rect x="156" y="0" width="26" height="72" rx="3" fill="#10b981"/>
-        <rect x="156" y="128" width="26" height="32" rx="3" fill="#10b981"/>
-        <circle cx="48" cy="80" r="13" fill="#f59e0b"/>
-        <circle cx="53" cy="76" r="2.5" fill="#0f172a"/>
+        <rect x="44" y="28" width="152" height="104" rx="10" fill="#0f172a" stroke="rgba(148,163,184,0.28)" stroke-width="2"/>
+        <polygon points="108,60 108,100 142,80" fill="#f59e0b"/>
       </svg>
     </div>
   `;
