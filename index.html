@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
     <header class="site-header">
@@ -59,26 +59,30 @@
       <section class="hero-section" id="heroSection">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="hero-kicker">Instant Browser Arcade · 8 Built-In Titles</p>
+            <p class="hero-kicker">Instant Browser Arcade · JSON Iframe Catalog</p>
             <h1 class="hero-heading">Unblocked games ready to play in one click</h1>
             <p class="hero-description">
-              Every title in the collection loads cleanly inside a sandboxed iframe powered by our portable JSON catalog. Pick a classic below or add your own embed link.
+              Every title in the collection loads cleanly inside a sandboxed iframe powered by our portable JSON catalog. Add your own embed links or edit games.json directly.
             </p>
             <div class="hero-actions">
-              <button type="button" class="btn btn-primary btn-lg" id="playFeaturedBtn">Play Snake Classic</button>
-              <a href="#library" class="btn btn-secondary btn-lg">Browse Catalog</a>
+              <button type="button" class="btn btn-primary btn-lg" id="playFeaturedBtn">Add Game</button>
+              <button type="button" class="btn btn-secondary btn-lg" id="heroJsonBtn">Inspect games.json</button>
             </div>
           </div>
 
-          <button type="button" class="hero-media" id="heroMediaBtn" aria-label="Launch Snake Classic">
-            <img
-              src="/src/assets/images/cover_snake_1797467871439.jpg"
-              alt="Snake Classic arcade illustration"
-              referrerpolicy="no-referrer"
-            />
+          <button type="button" class="hero-media" id="heroMediaBtn" aria-label="Add or launch featured game">
+            <div class="card-cover-fallback" id="heroFallback">
+              <svg viewBox="0 0 320 240" width="100%" height="100%" aria-hidden="true">
+                <rect x="44" y="42" width="232" height="148" rx="14" fill="#0f172a" stroke="rgba(148,163,184,0.28)" stroke-width="2" />
+                <rect x="64" y="62" width="192" height="96" rx="8" fill="#1e293b" />
+                <polygon points="148,92 148,128 178,110" fill="#f59e0b" />
+                <circle cx="90" cy="174" r="6" fill="#10b981" />
+                <rect x="202" y="170" width="36" height="8" rx="4" fill="rgba(148,163,184,0.35)" />
+              </svg>
+            </div>
             <div class="hero-scrim">
-              <span class="hero-media-meta">Featured · Arcade · Arrow Keys or WASD</span>
-              <strong class="hero-media-title">Snake Classic</strong>
+              <span class="hero-media-meta" id="heroMediaMeta">JSON Catalog · Ready for Iframe Embeds</span>
+              <strong class="hero-media-title" id="heroMediaTitle">Add Your First Game</strong>
             </div>
           </button>
         </div>
@@ -89,7 +93,7 @@
           <div class="library-toolbar">
             <div class="toolbar-heading">
               <h2>Game Catalog</h2>
-              <span class="catalog-count" id="catalogCount">8 games</span>
+              <span class="catalog-count" id="catalogCount">0 games</span>
             </div>
 
             <div class="toolbar-controls">
@@ -168,7 +172,7 @@
               id="gameIframeInput"
               rows="3"
               required
-              placeholder='<iframe src="/games/snake.html" title="My Game" allowfullscreen></iframe>'
+              placeholder='<iframe src="https://example.com/game" title="My Game" allowfullscreen></iframe>'
             ></textarea>
             <span class="field-hint">Paste an &lt;iframe&gt; snippet or a direct URL starting with / or https://.</span>
           </div>
@@ -197,6 +201,6 @@
       </div>
     </div>
 
-    <script type="module" src="/src/app.js"></script>
+    <script type="module" src="./src/app.js"></script>
   </body>
 </html>

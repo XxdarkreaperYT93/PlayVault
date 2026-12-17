@@ -19,7 +19,10 @@ const els = {
   stageCloseBtn: document.getElementById('stageCloseBtn'),
   iframeContainer: document.getElementById('iframeContainer'),
   playFeaturedBtn: document.getElementById('playFeaturedBtn'),
+  heroJsonBtn: document.getElementById('heroJsonBtn'),
   heroMediaBtn: document.getElementById('heroMediaBtn'),
+  heroMediaMeta: document.getElementById('heroMediaMeta'),
+  heroMediaTitle: document.getElementById('heroMediaTitle'),
   categoryTabs: document.getElementById('categoryTabs'),
   searchInput: document.getElementById('searchInput'),
   catalogCount: document.getElementById('catalogCount'),
@@ -141,7 +144,21 @@ function getFilteredGames() {
   });
 }
 
+function updateHeroSpotlight() {
+  const first = state.games[0];
+  if (first) {
+    els.playFeaturedBtn.textContent = `Play ${first.title}`;
+    els.heroMediaMeta.textContent = `Featured · ${first.category} · ${first.controls || 'Keyboard / Mouse'}`;
+    els.heroMediaTitle.textContent = first.title;
+  } else {
+    els.playFeaturedBtn.textContent = 'Add Game';
+    els.heroMediaMeta.textContent = 'JSON Catalog · Ready for Iframe Embeds';
+    els.heroMediaTitle.textContent = 'Add Your First Game';
+  }
+}
+
 function renderGames() {
+  updateHeroSpotlight();
   const filtered = getFilteredGames();
   els.catalogCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'game' : 'games'}`;
 
@@ -149,10 +166,13 @@ function renderGames() {
     els.gameGrid.innerHTML = '';
     const empty = document.createElement('p');
     empty.className = 'status-message';
-    empty.textContent =
-      state.activeCategory === 'Favorites'
-        ? 'No favorite games saved yet. Click the heart button on any game card to pin it here.'
-        : 'No games matched your current filter.';
+    if (state.games.length === 0) {
+      empty.textContent = 'No games in the catalog yet. Click "Add Game" to add an iframe entry, or edit public/games.json.';
+    } else if (state.activeCategory === 'Favorites') {
+      empty.textContent = 'No favorite games saved yet. Click the heart button on any game card to pin it here.';
+    } else {
+      empty.textContent = 'No games matched your current filter.';
+    }
     els.gameGrid.appendChild(empty);
     return;
   }
@@ -337,20 +357,29 @@ function normalizeIframeInput(rawInput, title) {
 
 async function loadGamesCatalog() {
   try {
-    const res = await fetch('/games.json');
+    let res = await fetch('./games.json');
+    if (!res.ok) {
+      res = await fetch('./public/games.json');
+    }
     if (!res.ok) throw new Error('Failed to load games.json');
     const baseGames = await res.json();
     const customGames = loadJsonArray(CUSTOM_GAMES_KEY);
     state.games = [...(Array.isArray(baseGames) ? baseGames : []), ...customGames];
     renderGames();
   } catch {
-    els.gameGrid.innerHTML = '<p class="status-message">Could not load /games.json. Check that the file is present and valid JSON.</p>';
+    els.gameGrid.innerHTML = '<p class="status-message">Could not load games.json. Check that the file is present and valid JSON.</p>';
   }
 }
 
 // Event bindings
-els.playFeaturedBtn.addEventListener('click', () => launchGame('snake-classic'));
-els.heroMediaBtn.addEventListener('click', () => launchGame('snake-classic'));
+function handleFeaturedAction() {
+  if (state.games.length > 0) launchGame(state.games[0].id);
+  else openModal('add');
+}
+
+els.playFeaturedBtn.addEventListener('click', handleFeaturedAction);
+els.heroMediaBtn.addEventListener('click', handleFeaturedAction);
+els.heroJsonBtn.addEventListener('click', () => openModal('json'));
 
 els.stageCloseBtn.addEventListener('click', closeStage);
 els.stageFavBtn.addEventListener('click', () => {
