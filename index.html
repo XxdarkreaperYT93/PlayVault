@@ -30,7 +30,7 @@
         </nav>
 
         <div class="header-action">
-          <button type="button" class="btn btn-primary" id="openModalBtn">Add Game</button>
+          <button type="button" class="btn btn-primary" id="openRequestBtn">Ask jo for more game requests</button>
         </div>
       </div>
     </header>
@@ -62,15 +62,15 @@
             <p class="hero-kicker">Instant Browser Arcade · JSON Iframe Catalog</p>
             <h1 class="hero-heading">Unblocked games ready to play in one click</h1>
             <p class="hero-description">
-              Every title in the collection loads cleanly inside a sandboxed iframe powered by our portable JSON catalog. Add your own embed links or edit games.json directly.
+              Every title in the collection loads cleanly inside a sandboxed iframe powered by our portable JSON catalog.
             </p>
             <div class="hero-actions">
-              <button type="button" class="btn btn-primary btn-lg" id="playFeaturedBtn">Add Game</button>
+              <button type="button" class="btn btn-primary btn-lg" id="playFeaturedBtn">Play Featured Game</button>
               <button type="button" class="btn btn-secondary btn-lg" id="heroJsonBtn">Inspect games.json</button>
             </div>
           </div>
 
-          <button type="button" class="hero-media" id="heroMediaBtn" aria-label="Add or launch featured game">
+          <button type="button" class="hero-media" id="heroMediaBtn" aria-label="Launch featured game">
             <div class="card-cover-fallback" id="heroFallback">
               <svg viewBox="0 0 320 240" width="100%" height="100%" aria-hidden="true">
                 <rect x="44" y="42" width="232" height="148" rx="14" fill="#0f172a" stroke="rgba(148,163,184,0.28)" stroke-width="2" />
@@ -81,8 +81,8 @@
               </svg>
             </div>
             <div class="hero-scrim">
-              <span class="hero-media-meta" id="heroMediaMeta">JSON Catalog · Ready for Iframe Embeds</span>
-              <strong class="hero-media-title" id="heroMediaTitle">Add Your First Game</strong>
+              <span class="hero-media-meta" id="heroMediaMeta">JSON Catalog</span>
+              <strong class="hero-media-title" id="heroMediaTitle">Featured Game</strong>
             </div>
           </button>
         </div>
@@ -133,64 +133,27 @@
       </div>
     </footer>
 
+    <div class="modal-backdrop hidden" id="requestModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+      <div class="modal-panel modal-panel-sm">
+        <div class="modal-header">
+          <h2 id="requestModalTitle">Game Requests</h2>
+          <button type="button" class="btn btn-ghost" id="closeRequestModalBtn" aria-label="Close dialog">Close</button>
+        </div>
+        <p class="request-message">If you have a game u want to add text jo or tell him in person to add a specific game.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="ackRequestBtn">Got it</button>
+        </div>
+      </div>
+    </div>
+
     <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-panel">
         <div class="modal-header">
-          <h2 id="modalTitle">Manage Game Catalog</h2>
+          <h2 id="modalTitle">Catalog JSON</h2>
           <button type="button" class="btn btn-ghost" id="closeModalBtn" aria-label="Close dialog">Close</button>
         </div>
 
-        <div class="modal-tabs">
-          <button type="button" class="tab-btn active" id="tabAddGame">Add Iframe Game</button>
-          <button type="button" class="tab-btn" id="tabViewJson">View games.json</button>
-        </div>
-
-        <form id="addGameForm" class="modal-form">
-          <div class="form-row">
-            <label for="gameTitleInput">Game Title</label>
-            <input type="text" id="gameTitleInput" required maxlength="48" placeholder="e.g. Retro Pinball" />
-          </div>
-
-          <div class="form-split">
-            <div class="form-row">
-              <label for="gameCategoryInput">Category</label>
-              <select id="gameCategoryInput">
-                <option value="Arcade">Arcade</option>
-                <option value="Puzzle">Puzzle</option>
-                <option value="Action">Action</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <label for="gameControlsInput">Controls</label>
-              <input type="text" id="gameControlsInput" maxlength="48" placeholder="e.g. Arrow Keys or Mouse" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label for="gameIframeInput">Iframe HTML or Embed URL</label>
-            <textarea
-              id="gameIframeInput"
-              rows="3"
-              required
-              placeholder='<iframe src="https://example.com/game" title="My Game" allowfullscreen></iframe>'
-            ></textarea>
-            <span class="field-hint">Paste an &lt;iframe&gt; snippet or a direct URL starting with / or https://.</span>
-          </div>
-
-          <div class="form-row">
-            <label for="gameDescInput">Short Description</label>
-            <input type="text" id="gameDescInput" maxlength="120" placeholder="One-line summary of the game." />
-          </div>
-
-          <p class="form-error hidden" id="formError"></p>
-
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
-            <button type="submit" class="btn btn-primary">Save to Catalog</button>
-          </div>
-        </form>
-
-        <div id="jsonViewerPane" class="json-pane hidden">
+        <div id="jsonViewerPane" class="json-pane">
           <p class="json-caption">Current catalog stored as iframe entries in JSON format:</p>
           <pre class="json-code" id="jsonCodeOutput"></pre>
           <div class="modal-footer">

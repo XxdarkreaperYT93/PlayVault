@@ -27,25 +27,17 @@ const els = {
   searchInput: document.getElementById('searchInput'),
   catalogCount: document.getElementById('catalogCount'),
   gameGrid: document.getElementById('gameGrid'),
-  openModalBtn: document.getElementById('openModalBtn'),
+  openRequestBtn: document.getElementById('openRequestBtn'),
+  requestModalBackdrop: document.getElementById('requestModalBackdrop'),
+  closeRequestModalBtn: document.getElementById('closeRequestModalBtn'),
+  ackRequestBtn: document.getElementById('ackRequestBtn'),
   closeModalBtn: document.getElementById('closeModalBtn'),
-  cancelModalBtn: document.getElementById('cancelModalBtn'),
   modalBackdrop: document.getElementById('modalBackdrop'),
-  tabAddGame: document.getElementById('tabAddGame'),
-  tabViewJson: document.getElementById('tabViewJson'),
-  addGameForm: document.getElementById('addGameForm'),
-  jsonViewerPane: document.getElementById('jsonViewerPane'),
   jsonCodeOutput: document.getElementById('jsonCodeOutput'),
-  formError: document.getElementById('formError'),
   viewJsonBtn: document.getElementById('viewJsonBtn'),
   downloadJsonBtn: document.getElementById('downloadJsonBtn'),
   copyJsonBtn: document.getElementById('copyJsonBtn'),
   modalDownloadBtn: document.getElementById('modalDownloadBtn'),
-  gameTitleInput: document.getElementById('gameTitleInput'),
-  gameCategoryInput: document.getElementById('gameCategoryInput'),
-  gameControlsInput: document.getElementById('gameControlsInput'),
-  gameIframeInput: document.getElementById('gameIframeInput'),
-  gameDescInput: document.getElementById('gameDescInput'),
 };
 
 function loadJsonArray(key) {
@@ -166,9 +158,9 @@ function updateHeroSpotlight() {
     els.heroMediaMeta.textContent = `Featured · ${first.category} · ${first.controls || 'Keyboard / Mouse'}`;
     els.heroMediaTitle.textContent = first.title;
   } else {
-    els.playFeaturedBtn.textContent = 'Add Game';
-    els.heroMediaMeta.textContent = 'JSON Catalog · Ready for Iframe Embeds';
-    els.heroMediaTitle.textContent = 'Add Your First Game';
+    els.playFeaturedBtn.textContent = 'Ask jo for more game requests';
+    els.heroMediaMeta.textContent = 'JSON Catalog';
+    els.heroMediaTitle.textContent = 'Ask jo for more game requests';
   }
 }
 
@@ -182,7 +174,7 @@ function renderGames() {
     const empty = document.createElement('p');
     empty.className = 'status-message';
     if (state.games.length === 0) {
-      empty.textContent = 'No games in the catalog yet. Click "Add Game" to add an iframe entry, or edit public/games.json.';
+      empty.textContent = 'No games in the catalog yet. Use "Ask jo for more game requests" to request a game.';
     } else if (state.activeCategory === 'Favorites') {
       empty.textContent = 'No favorite games saved yet. Click the heart button on any game card to pin it here.';
     } else {
@@ -323,25 +315,21 @@ function setCategory(category) {
   renderGames();
 }
 
-function openModal(initialTab = 'add') {
+function openRequestModal() {
+  els.requestModalBackdrop.classList.remove('hidden');
+}
+
+function closeRequestModal() {
+  els.requestModalBackdrop.classList.add('hidden');
+}
+
+function openJsonModal() {
+  els.jsonCodeOutput.textContent = JSON.stringify(state.games, null, 2);
   els.modalBackdrop.classList.remove('hidden');
-  switchModalTab(initialTab);
 }
 
-function closeModal() {
+function closeJsonModal() {
   els.modalBackdrop.classList.add('hidden');
-  els.formError.classList.add('hidden');
-}
-
-function switchModalTab(tab) {
-  const isAdd = tab === 'add';
-  els.tabAddGame.classList.toggle('active', isAdd);
-  els.tabViewJson.classList.toggle('active', !isAdd);
-  els.addGameForm.classList.toggle('hidden', !isAdd);
-  els.jsonViewerPane.classList.toggle('hidden', isAdd);
-  if (!isAdd) {
-    els.jsonCodeOutput.textContent = JSON.stringify(state.games, null, 2);
-  }
 }
 
 function downloadCatalogJson() {
@@ -356,20 +344,6 @@ function downloadCatalogJson() {
   URL.revokeObjectURL(url);
 }
 
-function normalizeIframeInput(rawInput, title) {
-  const trimmed = rawInput.trim();
-  if (trimmed.toLowerCase().includes('<iframe')) {
-    const frame = buildSafeIframeElement(trimmed, title);
-    if (!frame) return null;
-    return `<iframe src="${frame.getAttribute('src')}" title="${frame.getAttribute('title')}" allow="fullscreen" allowfullscreen loading="lazy"></iframe>`;
-  }
-  if (isSafeIframeSrc(trimmed)) {
-    const safeTitle = title.replace(/"/g, '&quot;');
-    return `<iframe src="${trimmed}" title="${safeTitle}" allow="fullscreen" allowfullscreen loading="lazy"></iframe>`;
-  }
-  return null;
-}
-
 async function loadGamesCatalog() {
   try {
     let res = await fetch('./games.json');
@@ -378,8 +352,7 @@ async function loadGamesCatalog() {
     }
     if (!res.ok) throw new Error('Failed to load games.json');
     const baseGames = await res.json();
-    const customGames = loadJsonArray(CUSTOM_GAMES_KEY);
-    state.games = [...(Array.isArray(baseGames) ? baseGames : []), ...customGames];
+    state.games = Array.isArray(baseGames) ? baseGames : [];
     renderGames();
   } catch {
     els.gameGrid.innerHTML = '<p class="status-message">Could not load games.json. Check that the file is present and valid JSON.</p>';
@@ -389,12 +362,12 @@ async function loadGamesCatalog() {
 // Event bindings
 function handleFeaturedAction() {
   if (state.games.length > 0) launchGame(state.games[0].id);
-  else openModal('add');
+  else openRequestModal();
 }
 
 els.playFeaturedBtn.addEventListener('click', handleFeaturedAction);
 els.heroMediaBtn.addEventListener('click', handleFeaturedAction);
-els.heroJsonBtn.addEventListener('click', () => openModal('json'));
+els.heroJsonBtn.addEventListener('click', openJsonModal);
 
 els.stageCloseBtn.addEventListener('click', closeStage);
 els.stageFavBtn.addEventListener('click', () => {
@@ -426,15 +399,18 @@ els.searchInput.addEventListener('input', (e) => {
   renderGames();
 });
 
-els.openModalBtn.addEventListener('click', () => openModal('add'));
-els.viewJsonBtn.addEventListener('click', () => openModal('json'));
-els.closeModalBtn.addEventListener('click', closeModal);
-els.cancelModalBtn.addEventListener('click', closeModal);
-els.modalBackdrop.addEventListener('click', (e) => {
-  if (e.target === els.modalBackdrop) closeModal();
+els.openRequestBtn.addEventListener('click', openRequestModal);
+els.closeRequestModalBtn.addEventListener('click', closeRequestModal);
+els.ackRequestBtn.addEventListener('click', closeRequestModal);
+els.requestModalBackdrop.addEventListener('click', (e) => {
+  if (e.target === els.requestModalBackdrop) closeRequestModal();
 });
-els.tabAddGame.addEventListener('click', () => switchModalTab('add'));
-els.tabViewJson.addEventListener('click', () => switchModalTab('json'));
+
+els.viewJsonBtn.addEventListener('click', openJsonModal);
+els.closeModalBtn.addEventListener('click', closeJsonModal);
+els.modalBackdrop.addEventListener('click', (e) => {
+  if (e.target === els.modalBackdrop) closeJsonModal();
+});
 
 els.downloadJsonBtn.addEventListener('click', downloadCatalogJson);
 els.modalDownloadBtn.addEventListener('click', downloadCatalogJson);
@@ -448,43 +424,6 @@ els.copyJsonBtn.addEventListener('click', async () => {
   } catch {
     els.copyJsonBtn.textContent = 'Copy Failed';
   }
-});
-
-els.addGameForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const title = els.gameTitleInput.value.trim();
-  const category = els.gameCategoryInput.value;
-  const controls = els.gameControlsInput.value.trim() || 'Keyboard / Mouse';
-  const rawIframe = els.gameIframeInput.value.trim();
-  const description = els.gameDescInput.value.trim() || 'Custom iframe game added to the catalog.';
-
-  const normalizedIframe = normalizeIframeInput(rawIframe, title);
-  if (!title || !normalizedIframe) {
-    els.formError.textContent = 'Please provide a valid title and either an <iframe> tag or a URL starting with / or https://.';
-    els.formError.classList.remove('hidden');
-    return;
-  }
-
-  const newGame = {
-    id: `custom-${Date.now()}`,
-    title,
-    category,
-    controls,
-    description,
-    thumbnail: '',
-    iframe: normalizedIframe,
-  };
-
-  const customGames = loadJsonArray(CUSTOM_GAMES_KEY);
-  customGames.push(newGame);
-  localStorage.setItem(CUSTOM_GAMES_KEY, JSON.stringify(customGames));
-
-  state.games.push(newGame);
-  els.addGameForm.reset();
-  els.formError.classList.add('hidden');
-  closeModal();
-  setCategory('All');
-  launchGame(newGame.id);
 });
 
 loadGamesCatalog();

@@ -692,6 +692,17 @@ textarea:focus-visible {
   padding: 24px;
 }
 
+.modal-panel-sm {
+  max-width: 460px;
+}
+
+.request-message {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
 .modal-header {
   display: flex;
   align-items: center;
