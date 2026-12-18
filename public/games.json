@@ -68,5 +68,15 @@
     "thumbnail": "",
     "accent": "emerald",
     "iframe": "<iframe src=\"https://script.google.com/macros/s/AKfycbyVFd8q8QBt34-uKsW_eyRokSfnkE6q28KolFvPhcUsACOCmdnghlrnWlmksmxbMcVm/exec\" title=\"Geometry Dash Unblocked Game\" allow=\"fullscreen; autoplay; clipboard-read; clipboard-write\" allowfullscreen=\"\" referrerpolicy=\"no-referrer-when-downgrade\" loading=\"eager\"></iframe>"
-  }
+  },
+  {
+  "id": "2048",
+  "title": "2048",
+  "category": "Puzzle",
+  "controls": "Arrow Keys",
+  "description": "Combine matching tiles to reach 2048!",
+  "thumbnail": "",
+  "accent": "amber",
+  "iframe": "<iframe src=\"./games/2048/index.html\" title=\"2048\" allowfullscreen loading=\"lazy\"></iframe>"
+}
 ]
